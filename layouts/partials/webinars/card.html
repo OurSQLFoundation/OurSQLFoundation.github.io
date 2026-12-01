@@ -2,19 +2,20 @@
      Webinars list page. Every future webinar page renders through this
      same partial, so the grid stays consistent as more get added. */}}
 {{ $page := . }}
-{{ $isPast := and (not .Date.IsZero) (.Date.Before now) }}
+{{ $start := partial "webinars/start.html" . }}
+{{ $isPast := and (not .Date.IsZero) ($start.Before now) }}
 {{ $imgRes := "" }}
 {{ with .Params.images }}
   {{ $imgFile := index . 0 }}
   {{ $imgRes = $page.Resources.Get $imgFile }}
 {{ end }}
 
-<a href="{{ .RelPermalink }}" class="webinar-card">
+<a href="{{ .RelPermalink }}" class="webinar-card"{{ if not .Date.IsZero }} data-webinar-start="{{ $start.Unix }}"{{ end }}>
   {{ with $imgRes }}
   {{ $thumb := .Fill "480x252 jpg q80" }}
   <div class="webinar-card-image-wrap">
     <img src="{{ $thumb.RelPermalink }}" alt="" class="webinar-card-image" loading="lazy" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}">
-    {{ if $isPast }}<span class="status-chip webinar-card-status">Past</span>{{ end }}
+    <span class="status-chip webinar-card-status" data-webinar-past-only{{ if not $isPast }} hidden{{ end }}>Past</span>
   </div>
   {{ end }}
   <div class="webinar-card-body">

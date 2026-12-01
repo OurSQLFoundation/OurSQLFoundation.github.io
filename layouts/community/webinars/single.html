@@ -3,7 +3,10 @@
      it's kept only as the OG/social-share image (see head.html), since a
      full-width banner reads as too heavy inline. Speaker photos take its
      place here instead. */}}
-{{ $isPast := and (not .Date.IsZero) (.Date.Before now) }}
+{{/* Registration stays open until the start time (partials/webinars/start.html).
+     /js/webinars.js re-checks it in the browser, since the page is static. */}}
+{{ $start := partial "webinars/start.html" . }}
+{{ $isPast := and (not .Date.IsZero) ($start.Before now) }}
 
 {{ $primaryLabel := "" }}
 {{ $primaryURL := "" }}
@@ -21,7 +24,7 @@
   {{ $primaryURL = .Params.registration_url }}
 {{ end }}
 
-<article class="webinar-single about-page">
+<article class="webinar-single about-page"{{ if not .Date.IsZero }} data-webinar-start="{{ $start.Unix }}"{{ end }}>
 
   <nav class="resources-breadcrumb" aria-label="Breadcrumb">
     <a href="/community/">Community</a>
@@ -34,7 +37,7 @@
   <header class="webinar-header">
     <div class="webinar-meta-row">
       <span class="webinar-meta-badge">Webinar</span>
-      {{ if $isPast }}<span class="status-chip">Past event</span>{{ end }}
+      <span class="status-chip" data-webinar-past-only{{ if not $isPast }} hidden{{ end }}>Past event</span>
       <span class="webinar-meta-date">{{ .Date.Format "January 2, 2006" }}{{ with .Params.time_display }} · {{ . }}{{ end }}</span>
     </div>
 
@@ -67,7 +70,7 @@
     {{ end }}
 
     <div class="about-cta-row">
-      {{ with $primaryURL }}<a href="{{ . }}" class="about-btn about-btn--primary"{{ if not (hasPrefix . "#") }} target="_blank" rel="noopener"{{ end }}>{{ $primaryLabel }}</a>{{ end }}
+      {{ with $primaryURL }}<a href="{{ . }}" class="about-btn about-btn--primary"{{ if eq $primaryLabel "Register" }} data-webinar-register{{ end }}{{ if not (hasPrefix . "#") }} target="_blank" rel="noopener"{{ end }}>{{ $primaryLabel }}</a>{{ end }}
       {{ if $slides }}<a href="#slides" class="about-btn about-btn--secondary">View slides</a>{{ end }}
     </div>
   </header>
@@ -159,4 +162,5 @@
   </footer>
 
 </article>
+<script src="/js/webinars.js" defer></script>
 {{ end }}

@@ -1,7 +1,7 @@
 ---
 title: "Stop Hand-Tuning MySQL: Teaching a Kubernetes Operator to Do It for You"
 description: "Most MySQL clusters on Kubernetes run near-default configs. Kate Obiidykhata of Percona introduces Autopilot Mode in the Percona Operator for MySQL, which derives a production-grade configuration from each cluster's actual resources and re-tunes it whenever they change."
-date: 2026-11-24
+date: 2026-11-24T10:00:00-05:00
 time_display: "10:00 AM ET · 16:00 CET"
 registration_url: "https://us06web.zoom.us/webinar/register/WN_wsiPvCBvRn6U2nKd6-V5KA"
 video_url: "https://youtu.be/P0UzxmCwIyk"

@@ -1,9 +1,21 @@
 {{ define "main" }}
+{{/* A webinar stays in "Upcoming" (with registration open) until its start
+     time — see partials/webinars/start.html. The site is static, so
+     /js/webinars.js repeats the same check in the visitor's browser and
+     moves a card to "Past" once its start time passes, without waiting for
+     the next rebuild. */}}
 {{ $now := now }}
-{{ $upcoming := where .Pages "Date" ">=" $now }}
-{{ $past := where .Pages "Date" "<" $now }}
-{{ $upcoming = $upcoming.ByDate }}
-{{ $past = $past.ByDate.Reverse }}
+{{ $upcoming := slice }}
+{{ $past := slice }}
+{{ range .Pages.ByDate }}
+  {{ $start := partial "webinars/start.html" . }}
+  {{ if $start.Before $now }}
+    {{ $past = $past | append . }}
+  {{ else }}
+    {{ $upcoming = $upcoming | append . }}
+  {{ end }}
+{{ end }}
+{{ $past = $past.Reverse }}
 
 <div class="about-page">
 
@@ -20,29 +32,24 @@
 
   <div class="about-block">
     <span class="resources-category-eyebrow">Upcoming</span>
-    {{ if $upcoming }}
-    <div class="webinar-grid">
+    <div class="webinar-grid" data-webinar-grid="upcoming"{{ if not $upcoming }} hidden{{ end }}>
       {{ range $upcoming }}{{ partial "webinars/card.html" . }}{{ end }}
     </div>
-    {{ else }}
-    <div class="webinar-empty-state">
+    <div class="webinar-empty-state" data-webinar-empty="upcoming"{{ if $upcoming }} hidden{{ end }}>
       <p>No upcoming webinars scheduled right now — check back soon, or follow {{ with $.Site.Params.social.slack }}<a href="{{ . }}" target="_blank" rel="noopener">Slack</a>{{ else }}our Slack{{ end }} for announcements.</p>
     </div>
-    {{ end }}
   </div>
 
   <div class="about-block">
     <span class="resources-category-eyebrow">Past</span>
-    {{ if $past }}
-    <div class="webinar-grid">
+    <div class="webinar-grid" data-webinar-grid="past"{{ if not $past }} hidden{{ end }}>
       {{ range $past }}{{ partial "webinars/card.html" . }}{{ end }}
     </div>
-    {{ else }}
-    <div class="webinar-empty-state">
+    <div class="webinar-empty-state" data-webinar-empty="past"{{ if $past }} hidden{{ end }}>
       <p>No past webinars yet — this is a new series, and recordings will show up here after each session.</p>
     </div>
-    {{ end }}
   </div>
 
 </div>
+<script src="/js/webinars.js" defer></script>
 {{ end }}

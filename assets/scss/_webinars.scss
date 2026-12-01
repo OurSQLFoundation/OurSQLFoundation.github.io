@@ -310,3 +310,11 @@ a.webinar-speaker-name {
 
   &:hover { background: rgba($accent, 0.22); }
 }
+
+// Toggled by /js/webinars.js when a webinar's start time passes; these
+// elements set their own `display`, which would otherwise beat `hidden`.
+.webinar-grid[hidden],
+.webinar-empty-state[hidden],
+.status-chip[hidden] {
+  display: none;
+}
