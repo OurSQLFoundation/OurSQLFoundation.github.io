@@ -24,7 +24,7 @@
     {{ end }}
     {{ end }}
     <div class="post-card-body">
-      <span class="post-card-tag{{ with .Params.tags }}{{ if in . "Digest" }} post-card-tag--digest{{ end }}{{ end }}">{{ with .Params.tags }}{{ index . 0 }}{{ else }}News{{ end }}</span>
+      <span class="post-card-tag{{ with .Params.tags }}{{ if in . "Digest" }} post-card-tag--digest{{ end }}{{ end }}">{{ with .Params.tags }}{{ delimit . " · " }}{{ else }}News{{ end }}</span>
       <div class="post-card-title">{{ .Title }}</div>
       <div class="post-card-excerpt">{{ .Summary | truncate 140 }}</div>
       <div class="post-card-meta">
