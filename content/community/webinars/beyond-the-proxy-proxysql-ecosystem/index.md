@@ -1,7 +1,7 @@
 ---
 title: "Beyond the Proxy: The Expanding ProxySQL Ecosystem"
 description: "ProxySQL has grown well beyond a proxy. René and Alkin cover MySQL and PostgreSQL support, the expansion toward DuckDB, deeper cloud integration, and where Orchestrator and dbdeployer fit in — tied together through real operational problems instead of a feature list."
-date: 2026-11-03
+date: 2026-11-03T10:00:00-05:00
 time_display: "10:00 AM ET · 16:00 CET"
 registration_url: "https://us06web.zoom.us/webinar/register/WN_X82k7xu-STmLLTln6NjTHw"
 # Past-event materials: the recording is embedded from YouTube, and the slides

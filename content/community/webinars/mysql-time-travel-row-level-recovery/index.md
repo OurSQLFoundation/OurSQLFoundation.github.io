@@ -1,7 +1,7 @@
 ---
 title: "MySQL Time Travel: Practical Row-Level Recovery With Open Source Tools"
 description: "A bad UPDATE hit a handful of rows. Do you really need to restore a full backup and replay binlogs? In a mostly live demo, Daniel shows how to see exactly which rows changed, query any table as it looked at a past moment, and generate the exact statements to undo the damage."
-date: 2026-10-15
+date: 2026-10-15T10:00:00-04:00
 time_display: "10:00 AM ET · 16:00 CEST"
 registration_url: "https://us06web.zoom.us/webinar/register/WN_AYk4qjMBTU2ofrY_hkpXvQ"
 # Past-event materials: the recording is embedded from YouTube, and the slides

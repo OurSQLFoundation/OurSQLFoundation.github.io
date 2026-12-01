@@ -1,0 +1,14 @@
+{{/* Returns the moment a webinar starts; registration closes at this moment.
+
+     Webinar front matter should carry the full start time with its UTC
+     offset, e.g. `date: 2026-12-03T10:00:00-05:00` for 10:00 AM ET.
+
+     Safety net: a bare date (`date: 2026-12-03`) parses as midnight, which
+     would close registration at the very start of the webinar day. Treat
+     such a date as running until the end of that day instead, so a
+     forgotten time never hides the Register button early. */}}
+{{ $start := .Date }}
+{{ if and (not $start.IsZero) (eq ($start.Format "15:04:05") "00:00:00") }}
+  {{ $start = $start.Add (time.ParseDuration "23h59m59s") }}
+{{ end }}
+{{ return $start }}
