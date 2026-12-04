@@ -4,6 +4,9 @@ description: "Benchmark numbers are easy to produce and hard to trust. Steve Sha
 date: 2026-12-03T10:00:00-05:00
 time_display: "10:00 AM ET · 16:00 CET"
 registration_url: "https://us06web.zoom.us/webinar/register/WN_vxFUnMo2T8W82JYzm9j8fA"
+video_url: "https://youtu.be/2P-MrZdy7es"
+video_id: "2P-MrZdy7es"
+slides_pdf: "fastest-database-hammerdb-slides.pdf"
 images:
   - banner.jpg
 speakers:
