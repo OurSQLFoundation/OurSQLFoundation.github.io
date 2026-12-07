@@ -9,7 +9,6 @@ compatibility:
   - MariaDB
 pricing:
   - Commercial
-member: true
 images:
   - logo.png
 ---

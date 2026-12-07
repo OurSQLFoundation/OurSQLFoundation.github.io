@@ -12,7 +12,6 @@ compatibility:
 pricing:
   - Free
   - Commercial
-member: true
 images:
   - logo.png
 ---
