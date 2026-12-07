@@ -12,6 +12,9 @@ compatibility:
 pricing:
   - Free
   - Commercial
+member: true
+images:
+  - logo.png
 ---
 
 Navicat Premium is the flagship product of Navicat, which builds database management and development tools for developers, DBAs, and data teams. It connects to MySQL, MariaDB, PostgreSQL, Oracle, SQL Server, SQLite, MongoDB, Redis and other databases from a single application.

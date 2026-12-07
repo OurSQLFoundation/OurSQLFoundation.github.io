@@ -9,6 +9,9 @@ compatibility:
   - MariaDB
 pricing:
   - Commercial
+member: true
+images:
+  - logo.png
 ---
 
 Navicat BI turns data into insight: users connect to their databases and other data sources, then build charts and interactive dashboards to explore and share their data.

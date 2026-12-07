@@ -9,6 +9,9 @@ compatibility:
   - MariaDB
 pricing:
   - Commercial
+member: true
+images:
+  - logo.png
 ---
 
 Navicat Monitor watches MySQL, MariaDB, PostgreSQL and SQL Server servers remotely without installing agents on them, and works with cloud-hosted instances too.

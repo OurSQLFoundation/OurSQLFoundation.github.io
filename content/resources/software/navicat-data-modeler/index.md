@@ -9,6 +9,9 @@ compatibility:
   - MariaDB
 pricing:
   - Commercial
+member: true
+images:
+  - logo.png
 ---
 
 Navicat Data Modeler is a visual tool for designing databases through conceptual, logical, and physical data models.
