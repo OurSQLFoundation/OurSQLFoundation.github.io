@@ -1,7 +1,7 @@
 ---
 title: "Navicat BI"
 link: "https://www.navicat.com/en/products#navicat-bi"
-description: "A business intelligence tool for building charts and interactive dashboards on top of your databases and other data sources."
+description: "A business intelligence tool for turning data into insight. Users connect to their databases and other data sources, then build charts and interactive dashboards to explore and share their data."
 subcategories:
   - Data Warehouse & Analytics
 compatibility:
@@ -12,5 +12,3 @@ pricing:
 images:
   - logo.png
 ---
-
-Navicat BI turns data into insight: users connect to their databases and other data sources, then build charts and interactive dashboards to explore and share their data.
