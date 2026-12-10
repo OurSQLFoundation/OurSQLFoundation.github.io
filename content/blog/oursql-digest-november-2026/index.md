@@ -87,7 +87,7 @@ The third [MySQL Contributor Summit](https://blogs.oracle.com/mysql/november-202
 
 **AWS BOLT** targets very large transactions. Today the commit copies the whole transaction into the binlog while holding a global lock; BOLT promotes the transaction's spill file into the binlog instead. In [AWS's own tests](https://aws.amazon.com/blogs/database/aws-contributes-a-large-transaction-binary-log-optimization-to-mysql/), a 50 GiB commit went from about 7 minutes to about 2.5 seconds. AWS says it contributed BOLT on October 29 for a future innovation release; the code is public as [PR #722](https://github.com/mysql/mysql-server/pull/722), but it isn't in release notes yet. And with `replica_preserve_commit_order`, AWS notes, nothing else commits on a replica until the large transaction does. So keep splitting big backfills into batches.
 
-For another reason why BOLT is interesting, read Jean-François Gagné's [story about filling and then freeing the disk](https://jfg-mysql.blogspot.com/2025/06/interesting-troubleshooting-crash-filling-then-freeing-disk.html). He mentions a similar optimization contributed by Alibaba.
+For another reason why BOLT is interesting, read Jean-François Gagné's [story about filling and then freeing the disk](https://jfg-mysql.blogspot.com/2025/06/interesting-troubleshooting-crash-filling-then-freeing-disk.html). He mentions a similar optimization contributed by Alibaba in MariaDB.
 
 **Consistent snapshot coordinates.** Readyset [described](https://readyset.io/blog/readyset-contributes-to-mysql-and-percona-server-stwcs-with-gtid-in-the-ok-packet) a change where `START TRANSACTION WITH CONSISTENT SNAPSHOT` returns the exact GTID set. For tools that copy data and then follow the binlog, that's one round trip instead of a four-statement recipe, and no `FLUSH TABLES WITH READ LOCK`. [PR #892](https://github.com/mysql/mysql-server/pull/892) was still open in early December. Its description is open about the edges: read views are created briefly under `LOCK_commit`, and prepared XA transactions are a known limitation.
 
@@ -157,7 +157,7 @@ Our [November recap](https://oursqlfoundation.org/blog/november-2026-recap/) als
 | Jan 30 | [MariaDB Day Brussels](https://mariadb.org/event/mariadb-day-brussels-2027/) | In person | Brussels |
 | Jan 30 | [Open Source Conference Osaka](https://event.ospn.jp/osc2027-osaka/), MySQL booth and session | In person | Osaka |
 | Jan 30–31 | [FOSDEM](https://fosdem.org/2027/), [M-Ecosystem devroom](https://mariadb.org/event/fosdem-2027-m-ecosystem-devroom/) on Jan 31 | In person | Brussels |
-| Feb 24–26 | [ConFoo Montreal](https://confoo.ca/en/2027), two MySQL sessions | In person | Montreal |
+| Feb 24–26 | [ConFoo Montreal](https://confoo.ca/en/2027), some MySQL sessions | In person | Montreal |
 | Mar 15–18 | [CloudFest](https://www.cloudfest.com/) | In person | Rust, Germany |
 
 ## Where we find the news {#news-sources}
