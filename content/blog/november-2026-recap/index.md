@@ -6,7 +6,7 @@ tags:
 - Recap
 author: "Maria Nesterova"
 author_page: "/resources/member-directory/maria-nesterova"
-image: "cover.jpg"
+image: "cover.png"
 hero_image: false
 ---
 
