@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OurSQL Newsletter cover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=block" rel="stylesheet">
+<style>
+  /* 866×454 CSS px, rendered at 2× → 1732×908, same canvas as the Digest covers.
+     Accent is the site's cyan (#00c8ff) instead of the Digest's violet. */
+  :root {
+    --bg: #0d0f1a;
+    --accent: #00c8ff;
+    --accent-soft: rgba(0, 200, 255, .14);
+    --accent-line: rgba(0, 200, 255, .35);
+    --card: rgba(20, 22, 41, .82);
+    --bar: #e8e8f0;
+    --bar-dim: #2c3150;
+    --muted: #9aa3c0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 866px; height: 454px; overflow: hidden; background: var(--bg); }
+  body {
+    position: relative;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    background:
+      radial-gradient(ellipse 520px 380px at 100% 0%, rgba(0, 200, 255, .13), transparent 70%),
+      radial-gradient(ellipse 420px 300px at 75% 100%, rgba(0, 120, 200, .10), transparent 70%),
+      linear-gradient(160deg, #0b0d17 0%, #0f1222 55%, #121731 100%);
+  }
+  /* faint dot grid, as on the Digest */
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+  }
+
+  .logo { position: absolute; left: 41px; top: 34px; width: 122px; }
+
+  .issue {
+    position: absolute; right: 42px; top: 45px;
+    font-weight: 700; font-size: 15px; letter-spacing: .16em;
+    color: var(--accent); text-transform: uppercase;
+  }
+
+  .title {
+    position: absolute; left: 39px; top: 168px;
+    font-weight: 800; letter-spacing: -.045em; line-height: .9;
+  }
+  .title .l1 { display: block; font-size: 80px; color: #fff; }
+  .title .l2 { display: block; font-size: 80px; color: var(--accent); margin-top: 4px; }
+  .rule { position: absolute; left: 41px; top: 341px; width: 74px; height: 5px; border-radius: 3px; background: var(--accent); }
+
+  .tagline { position: absolute; left: 41px; top: 372px; font-weight: 700; font-size: 21px; letter-spacing: -.01em; }
+  .sub { position: absolute; left: 41px; top: 403px; font-size: 16px; color: var(--muted); }
+
+  /* right-hand card */
+  .card {
+    position: absolute; left: 506px; top: 105px; width: 320px; height: 300px;
+    border: 1px solid var(--accent-line); border-radius: 22px;
+    background: var(--card);
+    box-shadow: 0 20px 60px rgba(0,0,0,.45), 0 0 80px rgba(0,200,255,.06);
+    padding: 20px 20px 0;
+  }
+  .card-head { display: flex; align-items: center; gap: 11px; height: 26px; }
+  .card-head .ico {
+    width: 24px; height: 24px; border-radius: 6px; background: var(--accent);
+    display: grid; place-items: center;
+  }
+  .card-head .name { font-weight: 800; font-size: 17px; letter-spacing: -.01em; }
+  .card-head .meta { margin-left: auto; font-weight: 700; font-size: 11px; letter-spacing: .16em; color: var(--muted); }
+
+  .rows { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; align-items: center; gap: 13px; }
+  .row .tile {
+    flex: none; width: 26px; height: 26px; border-radius: 7px;
+    background: var(--accent-soft); border: 1px solid var(--accent-line);
+    display: grid; place-items: center;
+  }
+  .row .bars { flex: 1; }
+  .bar { height: 6px; border-radius: 3px; background: var(--bar); }
+  .bar.dim { height: 5px; margin-top: 6px; background: var(--bar-dim); }
+
+  .cta {
+    position: absolute; left: 20px; right: 20px; bottom: 20px; height: 70px;
+    border-radius: 12px; border: 1px solid var(--accent-line);
+    background: linear-gradient(90deg, rgba(0,200,255,.10), rgba(0,200,255,.03));
+    padding: 14px 18px 0 20px; overflow: hidden;
+  }
+  .cta::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--accent); }
+  .cta .label { font-weight: 800; font-size: 11px; letter-spacing: .16em; color: var(--accent); }
+  .cta .bar { margin-top: 11px; width: 88%; }
+  .cta .bar.dim { margin-top: 7px; width: 60%; background: #3a4160; }
+</style>
+</head>
+<body>
+  <img class="logo" src="../../static/oursql-foundation-logo-dark.svg" alt="">
+  <div class="issue" id="issue">Issue 03 · November 2026</div>
+
+  <div class="title"><span class="l1">OurSQL</span><span class="l2">Newsletter</span></div>
+  <div class="rule"></div>
+
+  <div class="tagline">What happened at the OurSQL Foundation</div>
+  <div class="sub">Events, people and ways to get involved. Once a month.</div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="ico">
+        <!-- envelope -->
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0d0f1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+      </div>
+      <div class="name">This month</div>
+      <div class="meta">MONTHLY</div>
+    </div>
+
+    <div class="rows">
+      <div class="row">
+        <div class="tile"><!-- calendar -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00c8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        </div>
+        <div class="bars"><div class="bar" style="width:80%"></div><div class="bar dim" style="width:58%"></div></div>
+      </div>
+      <div class="row">
+        <div class="tile"><!-- people -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#00c8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.6 5.2"/></svg>
+        </div>
+        <div class="bars"><div class="bar" style="width:92%"></div><div class="bar dim" style="width:70%"></div></div>
+      </div>
+      <div class="row">
+        <div class="tile"><!-- play / webinar -->
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="#00c8ff"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"/></svg>
+        </div>
+        <div class="bars"><div class="bar" style="width:66%"></div><div class="bar dim" style="width:84%"></div></div>
+      </div>
+      <div class="row">
+        <div class="tile"><!-- mic / talks -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00c8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>
+        </div>
+        <div class="bars"><div class="bar" style="width:74%"></div><div class="bar dim" style="width:52%"></div></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div class="label">GET INVOLVED</div>
+      <div class="bar"></div>
+      <div class="bar dim"></div>
+    </div>
+  </div>
+
+<script>
+  // ?month=December&year=2026&issue=4
+  const p = new URLSearchParams(location.search);
+  const month = p.get('month'), year = p.get('year'), issue = p.get('issue');
+  if (month && year) {
+    const parts = [];
+    if (issue) parts.push('Issue ' + String(issue).padStart(2, '0'));
+    parts.push(month + ' ' + year);
+    document.getElementById('issue').textContent = parts.join(' · ');
+  }
+</script>
+</body>
+</html>
