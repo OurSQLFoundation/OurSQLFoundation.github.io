@@ -12,6 +12,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: gold
 ---
 
 This Action installs `pscale` on a GitHub Actions runner so workflows can create branches, open deploy requests and run other PlanetScale commands. It authenticates with a service token stored in repository secrets, and the CLI version can be pinned.

@@ -14,4 +14,5 @@ deployment:
 pricing:
 - Open Source
 title: Percona Server for MySQL
+member: founding
 ---

@@ -16,4 +16,5 @@ pricing:
 languages:
 - English
 title: MySQL for Developers by PlanetScale
+member: gold
 ---

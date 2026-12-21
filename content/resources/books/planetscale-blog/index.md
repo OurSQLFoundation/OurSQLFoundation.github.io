@@ -17,6 +17,7 @@ pricing:
   - Free
 images:
   - cover.png
+member: gold
 ---
 
 The PlanetScale Blog publishes technical articles by PlanetScale engineers on running MySQL at scale with Vitess, online schema changes, indexing and query performance, sharding, and the company's product releases.

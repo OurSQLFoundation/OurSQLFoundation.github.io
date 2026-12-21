@@ -146,6 +146,7 @@
     var h = el('h3', 'ev-card-title');
     var link = el('a', null, ev.t); link.href = ev.u; h.appendChild(link);
     body.appendChild(h);
+    if (ev.m) body.insertBefore(el('span', 'resource-card-member-badge resource-card-member-badge--' + slug(ev.m), ev.m), h);
     var meta = el('div', 'ev-card-meta');
     meta.appendChild(el('span', null, formatRange(ev)));
     var loc = location(ev);
@@ -173,10 +174,20 @@
   }
 
   // ── List view ────────────────────────────────────────────────────────────
+  // Foundation members' events (member: founding / gold) are pinned above the
+  // month-by-month list, Founding before Gold, each group in date order.
+  function memberRank(ev) { return /^founding/i.test(ev.m || '') ? 0 : ev.m ? 1 : 2; }
   function renderList(list) {
     var box = el('div', 'ev-list');
     var lastKey = '';
-    sortEvents(list).forEach(function (ev) {
+    var sorted = sortEvents(list);
+    var pinned = sorted.filter(function (ev) { return memberRank(ev) < 2; })
+      .sort(function (a, b) { return memberRank(a) - memberRank(b); });
+    if (pinned.length) {
+      box.appendChild(el('h2', 'ev-month-heading', 'From OurSQL Foundation members'));
+      pinned.forEach(function (ev) { box.appendChild(card(ev)); });
+    }
+    sorted.filter(function (ev) { return memberRank(ev) === 2; }).forEach(function (ev) {
       var p = parts(ev.d), key = p.y + '-' + p.m;
       if (key !== lastKey) {
         lastKey = key;

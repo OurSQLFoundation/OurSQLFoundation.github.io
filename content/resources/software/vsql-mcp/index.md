@@ -10,6 +10,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: gold
 ---
 
 vsql-mcp runs an MCP server inside [VillageSQL](/resources/software/villagesql/) on a background worker, served over the Streamable HTTP transport, so MCP clients such as Claude Code and IDE agents can connect without a sidecar process. Access is governed through database users, such as a SELECT-only account for agents.

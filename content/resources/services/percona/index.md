@@ -20,4 +20,5 @@ foundation-status:
 title: Percona
 images:
 - logo.png
+member: founding
 ---

@@ -143,6 +143,8 @@
   {{ else }}
     {{ $pages = $pages.ByTitle }}
   {{ end }}
+  {{/* Foundation members' cards (member: founding / gold) always come first. */}}
+  {{ $pages = partial "resources/member-sort.html" $pages }}
 
   {{/* ── Faceted filters, driven by data/taxonomy_schema.yaml ── */}}
   {{ $sectionKey := path.Base (strings.TrimSuffix "/" .RelPermalink) }}
@@ -318,6 +320,7 @@
           </a>
           {{ end }}
           <div class="resource-card-body">
+            {{ with partial "resources/member-badge.html" . }}<span class="resource-card-member-badge resource-card-member-badge--{{ . | urlize }}">{{ . }}</span>{{ end }}
             <h2 class="resource-card-title">{{ .Title }}</h2>
             {{ with .Description }}<p class="resource-card-desc">{{ . }}</p>{{ end }}
             {{ if or .Params.authors .Params.author .Params.year .Params.source .Params.city .Params.countries .Date }}

@@ -13,6 +13,7 @@ pricing:
 - Free
 languages:
 - English
+member: gold
 ---
 
 Taught by Ben Dicken, this course runs about three hours. It covers scaling strategies in general rather than MySQL alone.

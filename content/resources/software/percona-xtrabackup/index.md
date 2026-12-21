@@ -14,6 +14,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: founding
 ---
 
 Percona XtraBackup takes physical, non-blocking backups of InnoDB, XtraDB, and MyISAM tables — copying data files directly instead of querying through SQL — so a full backup doesn't stall writes on the server being backed up. It supports full and incremental backups, streaming backups over the network, and point-in-time recovery when combined with the binary log.

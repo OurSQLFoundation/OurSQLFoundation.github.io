@@ -12,6 +12,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: gold
 ---
 
 database-js connects to PlanetScale's Vitess/MySQL databases over HTTP instead of the MySQL wire protocol, which makes it usable where TCP connections aren't available. It's installed with `npm install @planetscale/database` and licensed under Apache-2.0.

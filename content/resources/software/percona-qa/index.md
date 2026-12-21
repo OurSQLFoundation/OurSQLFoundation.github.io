@@ -12,6 +12,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: founding
 ---
 
 The collection includes tools Percona uses internally to build servers, run randomized query generators and test suites, reduce test cases, and file bugs, published for anyone testing MySQL-family servers. GPL-2.0 licensed.

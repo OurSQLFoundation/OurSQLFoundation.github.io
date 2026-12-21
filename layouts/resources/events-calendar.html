@@ -39,6 +39,7 @@
       "s" (.Params.subcategories | default slice)
       "o" (.Params.organizers | default slice)
       "i" $thumb
+      "m" (partial "resources/member-badge.html" .)
     ) }}
   {{ end }}
 {{ end }}

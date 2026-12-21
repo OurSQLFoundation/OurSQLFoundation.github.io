@@ -17,4 +17,5 @@ event-formats:
 organizers:
 - Member & Partner
 title: Percona Live 2026 Amsterdam
+member: founding
 ---

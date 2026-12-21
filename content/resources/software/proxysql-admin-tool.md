@@ -12,6 +12,7 @@ compatibility:
   - Galera
 pricing:
   - Open Source
+member: founding
 ---
 
 Percona's build of ProxySQL ships with admin tools: `proxysql-admin` configures ProxySQL for Percona XtraDB Cluster nodes and users, `proxysql-status` dumps ProxySQL configuration and statistics, and `percona-scheduler-admin` manages the scheduler-based failover setup. They are installed from Percona's repositories.

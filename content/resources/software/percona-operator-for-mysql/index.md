@@ -14,6 +14,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: founding
 ---
 
 The operator automates day-to-day cluster lifecycle work on Kubernetes: deploying group-replication MySQL clusters behind HAProxy or MySQL Router, exposing them through standard Kubernetes Services, customizing MySQL configuration, and managing system user passwords. It also wires clusters up to Percona Monitoring and Management for observability out of the box.

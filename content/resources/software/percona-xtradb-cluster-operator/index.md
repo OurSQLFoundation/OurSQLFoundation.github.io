@@ -16,6 +16,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: founding
 ---
 
 The operator applies Percona's best practices for deploying and configuring Percona XtraDB Cluster on Kubernetes: deployment with no single point of failure, load balancing through HAProxy or ProxySQL, scheduled and manual backups, and automated scaling and upgrades. It's the Galera-based sibling of the Percona Operator for MySQL based on Percona Server. Apache-2.0 licensed.

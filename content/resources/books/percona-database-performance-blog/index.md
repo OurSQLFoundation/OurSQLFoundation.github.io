@@ -16,6 +16,7 @@ pricing:
   - Free
 images:
   - cover.png
+member: founding
 ---
 
 The Percona Database Performance Blog is Percona's long-running technical blog, publishing how-tos, benchmarks, troubleshooting write-ups, and release coverage across MySQL, MariaDB, and Percona Server, its own tools (Percona Toolkit, XtraBackup, PMM), plus PostgreSQL and MongoDB. Posts are written mainly by Percona's support and consulting engineers, with occasional community guest posts, and span query optimization, replication topology, and cloud deployments on AWS, Azure, and Google Cloud.

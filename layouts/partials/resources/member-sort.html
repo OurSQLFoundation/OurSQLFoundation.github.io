@@ -1,0 +1,18 @@
+{{/*
+  Puts OurSQL Foundation members' cards first, keeping the incoming order
+  within each group: Founding Member cards, then Gold Member cards, then
+  everything else. A card belongs to a member when its front matter has
+  `member: founding` or `member: gold` (see member-badge.html).
+  Usage: {{ $pages = partial "resources/member-sort.html" $pages }}
+*/}}
+{{ $founding := slice }}
+{{ $gold := slice }}
+{{ $rest := slice }}
+{{ range . }}
+  {{ $m := lower (printf "%v" (.Params.member | default "")) }}
+  {{ if eq $m "founding" }}{{ $founding = $founding | append . }}
+  {{ else if eq $m "gold" }}{{ $gold = $gold | append . }}
+  {{ else }}{{ $rest = $rest | append . }}{{ end }}
+{{ end }}
+{{ $out := $founding | append $gold | append $rest }}
+{{ return $out }}

@@ -18,7 +18,7 @@
 #                   optionally prefixed with `prefix` (e.g. "Watch on ")
 #   github_link   — .Params.<param>, "owner/repo" shorthand or full URL
 #   link          — .Params.<param> is a URL; shown as this field's `text`
-#   member_badge  — only when .Params.member is exactly `true`
+#   member_badge  — when .Params.member is founding, gold or true (the tier label)
 #   last_reviewed — .Params.<param>, a date; shown with "by OurSQL editorial team"
 #   date_range    — .Date (start) plus optional .Params.date_end
 
@@ -31,7 +31,7 @@ software: &standard_fields
     - {key: subcategory, label: Subcategory, type: subcategory}
     - {key: website, label: Website, type: domain_link, param: link}
     - {key: repository, label: Repository, type: github_link, param: github}
-    - {key: member, label: "OurSQL Member", type: member_badge, param: member}
+    - {key: member, label: "OurSQL membership", type: member_badge, param: member}
     - {key: last_reviewed, label: "Last reviewed", type: last_reviewed, param: last_reviewed}
 
 saas: *standard_fields
@@ -44,7 +44,7 @@ community:
     - {key: category, label: Category, type: category}
     - {key: subcategory, label: Subcategory, type: subcategory}
     - {key: website, label: Website, type: domain_link, param: link}
-    - {key: member, label: "OurSQL Member", type: member_badge, param: member}
+    - {key: member, label: "OurSQL membership", type: member_badge, param: member}
     - {key: last_reviewed, label: "Last reviewed", type: last_reviewed, param: last_reviewed}
 
 training:

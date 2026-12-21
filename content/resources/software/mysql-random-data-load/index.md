@@ -13,6 +13,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: founding
 ---
 
 mysql_random_data_load inspects an existing table's column definitions and generates matching random rows — integers, floats, decimals, dates and times, text, blobs, enums, and sets — rather than requiring a hand-written data model. Strings are drawn from random first names, full names, or lorem ipsum text depending on column size, nullable columns get roughly 10% NULLs, and foreign-key columns are populated by sampling real values already present in the referenced table, so generated rows satisfy existing constraints instead of failing on insert.

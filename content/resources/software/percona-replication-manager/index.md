@@ -16,6 +16,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: founding
 ---
 
 This tool helps manage asynchronous replication between Percona XtraDB Cluster or MariaDB clusters. A typical use is a master-master replication link between two separate PXC clusters, but it also supports more complex topologies such as several data centers replicating from one another.

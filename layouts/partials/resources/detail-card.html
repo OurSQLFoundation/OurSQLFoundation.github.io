@@ -12,7 +12,9 @@
   link / subcategories / facets (all optional — see resource_detail.yaml for
   which ones apply to which section):
     github:           "owner/repo" shorthand, or a full https://github.com/... URL
-    member:           true — shows the "OurSQL Member" badge
+    member:           founding | gold — shows the "Founding Member" / "Gold Member"
+                      badge (true shows "OurSQL Member"); member cards are also
+                      listed first in every section and term listing
     last_reviewed:    2026-08-14
     author:           org or person running a training resource ("Organization")
     date_end:         end of a date range, alongside the page's own `date` as the start
@@ -60,12 +62,11 @@
 {{ $subcategory := "" }}
 {{ with .Params.subcategories }}{{ $subcategory = delimit . ", " }}{{ end }}
 
-{{/* Does this section's config even offer a member badge? (hero badge is
-     gated on this too, not just on the front matter value, so a type where
-     membership isn't a meaningful concept never shows it either way.) */}}
-{{ $hasMemberField := false }}
-{{ range $cfg.fields }}{{ if eq .type "member_badge" }}{{ $hasMemberField = true }}{{ end }}{{ end }}
-{{ $showMember := and $hasMemberField (eq .Params.member true) }}
+{{/* Member tier label ("Founding Member", "Gold Member", "OurSQL Member" or "").
+     Shown in the hero in every section; the Details panel row appears only
+     in sections whose config lists a member_badge field. */}}
+{{ $memberLabel := partial "resources/member-badge.html" . }}
+{{ $showMember := ne $memberLabel "" }}
 
 {{/* ── Primary action: static per section, except Events (state-dependent) ── */}}
 {{ $primaryLabel := "" }}
@@ -120,9 +121,9 @@
         <span class="status-chip">Past event</span>
         {{ end }}
         {{ if $showMember }}
-        <span class="resource-detail-member-badge">
+        <span class="resource-detail-member-badge resource-detail-member-badge--{{ $memberLabel | urlize }}">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          OurSQL Member
+          {{ $memberLabel }}
         </span>
         {{ end }}
       </div>
@@ -243,7 +244,7 @@
           {{ if $showMember }}
           <div class="resource-detail-panel-row">
             <span class="resource-detail-panel-label">{{ $f.label }}</span>
-            <span class="resource-detail-panel-yes">✓ Yes</span>
+            <span class="resource-detail-panel-yes">✓ {{ $memberLabel }}</span>
           </div>
           {{ end }}
 

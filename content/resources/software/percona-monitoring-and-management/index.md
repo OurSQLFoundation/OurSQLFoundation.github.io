@@ -14,6 +14,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: founding
 ---
 
 Percona Monitoring and Management (PMM) gives DBAs a single pane of glass over MySQL, MongoDB, and PostgreSQL fleets, combining Grafana dashboards, a Query Analytics (QAN) view for slow and expensive queries, and configurable alerting so performance regressions surface without jumping between separate tools.
