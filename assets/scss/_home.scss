@@ -384,8 +384,8 @@ $c-purple: #a78bfa;
   color: $accent;
 }
 
-// ── Sponsors strip (under the hero) ────────────────────────────────────────
-.home-sponsors {
+// ── Members strip (under the hero) ────────────────────────────────────────
+.home-members {
   padding: 3rem 2rem 3.25rem;
   text-align: center;
 
@@ -434,7 +434,7 @@ $c-purple: #a78bfa;
   }
 }
 
-.home-sponsor {
+.home-member {
   display: inline-flex;
   align-items: center;
   padding: 0.5rem;
@@ -450,11 +450,11 @@ $c-purple: #a78bfa;
   &--villagesql img { width: 230px; margin: -1.5rem 0; }
 }
 
-.sponsor-logo--on-light { display: none !important; }
+.member-logo--on-light { display: none !important; }
 [data-theme="light"] {
-  .sponsor-logo--on-dark { display: none !important; }
-  .sponsor-logo--on-light { display: block !important; }
-  .home-sponsors-tier + .home-sponsors-tier { border-top-color: #dde3ed; }
-  .home-sponsors-label { color: #0272a5; }
+  .member-logo--on-dark { display: none !important; }
+  .member-logo--on-light { display: block !important; }
+  .home-members-tier + .home-members-tier { border-top-color: #dde3ed; }
+  .home-members-label { color: #0272a5; }
 }
 
