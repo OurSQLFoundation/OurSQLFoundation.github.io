@@ -1,0 +1,21 @@
+{{- $payload := partial "universe/catalog.html" . -}}
+{{- $data := resources.FromString "universe/catalog.js" (printf "const universeData = %s;" ($payload | jsonify)) | fingerprint -}}
+{{- $js := resources.Get "universe/explorer.js" | fingerprint -}}
+{{- $css := resources.Get "universe/explorer.css" | fingerprint -}}
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="description" content="{{ .Description }}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090d1c"><title>OurSQL Universe · MySQL ecosystem explorer</title><link rel="stylesheet" href="{{ $css.RelPermalink }}"></head>
+<body><header><button id="brand" title="Reset explorer"><svg width="35" height="35" viewBox="0 0 36 36" fill="none"><defs><linearGradient id="lg" x2="1" y2="1"><stop stop-color="#55e4fa"/><stop offset="1" stop-color="#9783ff"/></linearGradient></defs><g transform="rotate(-33 18 18)" stroke="url(#lg)" stroke-width="2.1"><circle cx="18" cy="18" r="11.5"/><ellipse cx="18" cy="18" rx="17.5" ry="5.3"/><circle cx="8" cy="22.4" r="2" fill="#6feaff"/></g></svg><strong>OurSQL <em>Universe</em></strong></button>
+<nav id="tabs"></nav>
+<div id="tools"><label id="find"><span data-icon="search"></span><input id="query" type="search" placeholder="Search projects" autocomplete="off" aria-label="Search projects"><kbd>/</kbd></label><button id="filter" class="box" title="Filters"><span data-icon="filter"></span><span>Filters</span><b id="num"></b></button></div></header>
+<main><section id="space"><canvas id="sky" tabindex="0" aria-label="Interactive MySQL universe. Pan with arrow keys, zoom with plus and minus. Use search or Directory for keyboard navigation."></canvas>
+<div id="mode" class="panel"><button data-mode="0">Technology</button><button data-mode="1">Function</button></div>
+<div id="counter"></div>
+<div id="zoom"><div class="panel"><button title="Zoom out" data-icon="minus" id="minus"></button><button id="scale" title="Reset view">100%</button><button id="plus" data-icon="plus" title="Zoom in"></button></div><button id="center" class="panel" title="Fit all projects" data-icon="fit"></button></div>
+<div id="types" class="panel"></div>
+<button id="help" class="panel" title="Map controls" data-icon="help"></button>
+<div id="hint" hidden></div></section>
+<section id="lists" hidden></section>
+<aside id="detail" hidden></aside></main>
+<div id="results" class="popover" hidden></div><div id="options" class="popover" hidden></div>
+<dialog id="guide"><button class="close" data-icon="close" aria-label="Close"></button><h2>Explore the universe</h2><p>Drag to pan. Scroll or pinch to zoom. Select a constellation name to fly in, then choose a star to open its project.</p><p><strong>Technology</strong> groups projects around a matching technology when available. Shared tools stay in topic clusters. <strong>Function</strong> groups every resource by its primary task.</p><p>Use the four corners button to see the entire map. Press <kbd>/</kbd> to search, or <kbd>Esc</kbd> to close a panel.</p><small>Catalog · {{ len $payload.items }} resources<br>Project marks from OurSQL and Simple Icons</small></dialog>
+<script src="{{ $data.RelPermalink }}"></script><script src="{{ $js.RelPermalink }}"></script></body></html>

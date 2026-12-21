@@ -1,0 +1,756 @@
+{
+  "software/proxysql": [
+    {
+      "type": "Webinar",
+      "title": "Beyond the Proxy: The Expanding ProxySQL Ecosystem",
+      "path": "/community/webinars/beyond-the-proxy-proxysql-ecosystem/#recording"
+    },
+    {
+      "type": "Article",
+      "title": "DuckDB × MySQL Day: Eight Talks, One Question",
+      "path": "/blog/duckdb-mysql-day-eight-talks/"
+    },
+    {
+      "type": "Interview",
+      "title": "Vinicius Grippa on MySQL tooling",
+      "path": "/blog/vinicius-grippa-interview/#what-mysql-has-and-what-it-lacks"
+    },
+    {
+      "type": "Event recordings",
+      "title": "DuckDB × MySQL Day",
+      "path": "/events/duckdb-mysql-day/#register"
+    },
+    {
+      "type": "Digest",
+      "title": "Security updates for MySQL tools and servers",
+      "path": "/blog/oursql-digest-november-2026/#security-updates"
+    },
+    {
+      "type": "Digest",
+      "title": "Analytics and search in the MySQL ecosystem",
+      "path": "/blog/oursql-digest-november-2026/#analytics-and-search"
+    }
+  ],
+  "services/proxysql": [
+    {
+      "type": "Webinar",
+      "title": "Beyond the Proxy: The Expanding ProxySQL Ecosystem",
+      "path": "/community/webinars/beyond-the-proxy-proxysql-ecosystem/#recording"
+    },
+    {
+      "type": "Article",
+      "title": "DuckDB × MySQL Day: Eight Talks, One Question",
+      "path": "/blog/duckdb-mysql-day-eight-talks/"
+    },
+    {
+      "type": "Interview",
+      "title": "Vinicius Grippa on MySQL tooling",
+      "path": "/blog/vinicius-grippa-interview/#what-mysql-has-and-what-it-lacks"
+    },
+    {
+      "type": "Event recordings",
+      "title": "DuckDB × MySQL Day",
+      "path": "/events/duckdb-mysql-day/#register"
+    },
+    {
+      "type": "Digest",
+      "title": "Security updates for MySQL tools and servers",
+      "path": "/blog/oursql-digest-november-2026/#security-updates"
+    }
+  ],
+  "software/orchestrator": [
+    {
+      "type": "Webinar",
+      "title": "Beyond the Proxy: The Expanding ProxySQL Ecosystem",
+      "path": "/community/webinars/beyond-the-proxy-proxysql-ecosystem/#recording"
+    },
+    {
+      "type": "Digest",
+      "title": "November releases and project updates",
+      "path": "/blog/oursql-digest-november-2026/#releases"
+    }
+  ],
+  "software/dbdeployer": [
+    {
+      "type": "Webinar",
+      "title": "Beyond the Proxy: The Expanding ProxySQL Ecosystem",
+      "path": "/community/webinars/beyond-the-proxy-proxysql-ecosystem/#recording"
+    },
+    {
+      "type": "Digest",
+      "title": "How to handle four-part MySQL versions",
+      "path": "/blog/oursql-digest-november-2026/#about-that-fourth-digit"
+    }
+  ],
+  "software/vitess": [
+    {
+      "type": "Webinar",
+      "title": "MySQL + Vitess at Slack",
+      "path": "/community/webinars/mysql-vitess-slack/#recording"
+    },
+    {
+      "type": "Article",
+      "title": "How Slack handles a billion messages a day",
+      "path": "/blog/mysql-vitess-slack-webinar-preview/"
+    },
+    {
+      "type": "Digest",
+      "title": "Emergency backups for Vitess on PlanetScale",
+      "path": "/blog/oursql-digest-november-2026/#upgrades-and-operations"
+    }
+  ],
+  "software/mysql-server": [
+    {
+      "type": "Webinar",
+      "title": "MySQL + Vitess at Slack",
+      "path": "/community/webinars/mysql-vitess-slack/#recording"
+    },
+    {
+      "type": "Webinar",
+      "title": "What Happened to the MySQL Query Cache?",
+      "path": "/community/webinars/mysql-query-cache/#recording"
+    },
+    {
+      "type": "Article",
+      "title": "Recovering a single row in MySQL",
+      "path": "/blog/time-travel-for-mysql/"
+    },
+    {
+      "type": "Interview",
+      "title": "Peter Zaitsev on the future of MySQL",
+      "path": "/blog/peter-zaitsev-interview/"
+    },
+    {
+      "type": "Event recordings",
+      "title": "DuckDB × MySQL Day",
+      "path": "/events/duckdb-mysql-day/#register"
+    },
+    {
+      "type": "Digest",
+      "title": "Security updates for MySQL tools and servers",
+      "path": "/blog/oursql-digest-november-2026/#security-updates"
+    },
+    {
+      "type": "Digest",
+      "title": "What changed in MySQL 26.10",
+      "path": "/blog/oursql-digest-october-2026/#mysql-26-10"
+    }
+  ],
+  "software/hammerdb": [
+    {
+      "type": "Webinar",
+      "title": "Open-source benchmarking with HammerDB",
+      "path": "/community/webinars/fastest-database-hammerdb/#recording"
+    },
+    {
+      "type": "Project Spotlight",
+      "title": "HammerDB, the benchmark that doesn’t pick a winner",
+      "path": "/blog/hammerdb-project-spotlight/"
+    },
+    {
+      "type": "Event recap",
+      "title": "Five projects at the MySQL Ecosystem Spotlight",
+      "path": "/blog/mysql-ecosystem-spotlight-recap/"
+    },
+    {
+      "type": "Digest",
+      "title": "October releases and project updates",
+      "path": "/blog/oursql-digest-october-2026/#releases"
+    }
+  ],
+  "software/dbtrail": [
+    {
+      "type": "Webinar",
+      "title": "MySQL Time Travel: Row-Level Recovery",
+      "path": "/community/webinars/mysql-time-travel-row-level-recovery/#recording"
+    },
+    {
+      "type": "Article",
+      "title": "DuckDB × MySQL Day: Eight Talks, One Question",
+      "path": "/blog/duckdb-mysql-day-eight-talks/"
+    },
+    {
+      "type": "Article",
+      "title": "Recovering a single row in MySQL",
+      "path": "/blog/time-travel-for-mysql/"
+    },
+    {
+      "type": "Event recordings",
+      "title": "DuckDB × MySQL Day",
+      "path": "/events/duckdb-mysql-day/#register"
+    },
+    {
+      "type": "Event recap",
+      "title": "Five projects at the MySQL Ecosystem Spotlight",
+      "path": "/blog/mysql-ecosystem-spotlight-recap/"
+    },
+    {
+      "type": "Digest",
+      "title": "Analytics and search in the MySQL ecosystem",
+      "path": "/blog/oursql-digest-november-2026/#analytics-and-search"
+    },
+    {
+      "type": "Digest",
+      "title": "DuckDB alongside InnoDB",
+      "path": "/blog/oursql-digest-october-2026/#duckdb"
+    }
+  ],
+  "software/readyset": [
+    {
+      "type": "Webinar",
+      "title": "What Happened to the MySQL Query Cache?",
+      "path": "/community/webinars/mysql-query-cache/#recording"
+    },
+    {
+      "type": "Interview",
+      "title": "Vinicius Grippa on MySQL tooling",
+      "path": "/blog/vinicius-grippa-interview/#what-mysql-has-and-what-it-lacks"
+    },
+    {
+      "type": "Digest",
+      "title": "Consistent snapshots and MySQL development",
+      "path": "/blog/oursql-digest-november-2026/#mysql-development"
+    },
+    {
+      "type": "Digest",
+      "title": "AI agents as MySQL clients",
+      "path": "/blog/oursql-digest-october-2026/#ai-agents"
+    },
+    {
+      "type": "Digest",
+      "title": "October releases and project updates",
+      "path": "/blog/oursql-digest-october-2026/#releases"
+    }
+  ],
+  "software/percona-operator-for-mysql": [
+    {
+      "type": "Webinar",
+      "title": "Automatic MySQL tuning on Kubernetes",
+      "path": "/community/webinars/autopilot-mysql-kubernetes-operator/#recording"
+    },
+    {
+      "type": "Case study",
+      "title": "Moving a terabyte of MySQL to Kubernetes",
+      "path": "/blog/four-attempts-one-reset-master/"
+    }
+  ],
+  "services/percona": [
+    {
+      "type": "Webinar",
+      "title": "Automatic MySQL tuning on Kubernetes",
+      "path": "/community/webinars/autopilot-mysql-kubernetes-operator/#recording"
+    },
+    {
+      "type": "Article",
+      "title": "DuckDB × MySQL Day: Eight Talks, One Question",
+      "path": "/blog/duckdb-mysql-day-eight-talks/"
+    },
+    {
+      "type": "Interview",
+      "title": "Peter Zaitsev on the future of MySQL",
+      "path": "/blog/peter-zaitsev-interview/"
+    },
+    {
+      "type": "Event recordings",
+      "title": "DuckDB × MySQL Day",
+      "path": "/events/duckdb-mysql-day/#register"
+    },
+    {
+      "type": "Digest",
+      "title": "AI tools for database operations",
+      "path": "/blog/oursql-digest-november-2026/#ai-tools"
+    }
+  ],
+  "software/percona-server-for-mysql": [
+    {
+      "type": "Article",
+      "title": "How Slack handles a billion messages a day",
+      "path": "/blog/mysql-vitess-slack-webinar-preview/"
+    },
+    {
+      "type": "Case study",
+      "title": "Moving a terabyte of MySQL to Kubernetes",
+      "path": "/blog/four-attempts-one-reset-master/"
+    },
+    {
+      "type": "Digest",
+      "title": "Security updates for MySQL tools and servers",
+      "path": "/blog/oursql-digest-november-2026/#security-updates"
+    },
+    {
+      "type": "Digest",
+      "title": "Comparing vector search benchmarks",
+      "path": "/blog/oursql-digest-october-2026/#vector-search"
+    }
+  ],
+  "software/duckdb-mysql-extension": [
+    {
+      "type": "Article",
+      "title": "DuckDB × MySQL Day: Eight Talks, One Question",
+      "path": "/blog/duckdb-mysql-day-eight-talks/"
+    },
+    {
+      "type": "Event recordings",
+      "title": "DuckDB × MySQL Day",
+      "path": "/events/duckdb-mysql-day/#register"
+    },
+    {
+      "type": "Digest",
+      "title": "Analytics and search in the MySQL ecosystem",
+      "path": "/blog/oursql-digest-november-2026/#analytics-and-search"
+    },
+    {
+      "type": "Digest",
+      "title": "DuckDB alongside InnoDB",
+      "path": "/blog/oursql-digest-october-2026/#duckdb"
+    }
+  ],
+  "software/villagesql": [
+    {
+      "type": "Article",
+      "title": "DuckDB × MySQL Day: Eight Talks, One Question",
+      "path": "/blog/duckdb-mysql-day-eight-talks/"
+    },
+    {
+      "type": "Project Spotlight",
+      "title": "HammerDB, the benchmark that doesn’t pick a winner",
+      "path": "/blog/hammerdb-project-spotlight/"
+    },
+    {
+      "type": "Interview",
+      "title": "David Stokes on the many MySQLs",
+      "path": "/blog/david-stokes-interview/#many-mysqls"
+    },
+    {
+      "type": "Event recordings",
+      "title": "DuckDB × MySQL Day",
+      "path": "/events/duckdb-mysql-day/#register"
+    },
+    {
+      "type": "Digest",
+      "title": "November releases and project updates",
+      "path": "/blog/oursql-digest-november-2026/#releases"
+    },
+    {
+      "type": "Digest",
+      "title": "Comparing vector search benchmarks",
+      "path": "/blog/oursql-digest-october-2026/#vector-search"
+    }
+  ],
+  "software/mariadb-server": [
+    {
+      "type": "Article",
+      "title": "DuckDB × MySQL Day: Eight Talks, One Question",
+      "path": "/blog/duckdb-mysql-day-eight-talks/"
+    },
+    {
+      "type": "Interview",
+      "title": "Peter Zaitsev on MySQL compatibility",
+      "path": "/blog/peter-zaitsev-interview/#what-mysql-is"
+    },
+    {
+      "type": "Event recordings",
+      "title": "DuckDB × MySQL Day",
+      "path": "/events/duckdb-mysql-day/#register"
+    },
+    {
+      "type": "Digest",
+      "title": "Cloud database upgrades and operations",
+      "path": "/blog/oursql-digest-november-2026/#upgrades-and-operations"
+    },
+    {
+      "type": "Digest",
+      "title": "Comparing vector search benchmarks",
+      "path": "/blog/oursql-digest-october-2026/#vector-search"
+    },
+    {
+      "type": "Digest",
+      "title": "DuckDB alongside InnoDB",
+      "path": "/blog/oursql-digest-october-2026/#duckdb"
+    }
+  ],
+  "software/alisql": [
+    {
+      "type": "Article",
+      "title": "DuckDB × MySQL Day: Eight Talks, One Question",
+      "path": "/blog/duckdb-mysql-day-eight-talks/"
+    },
+    {
+      "type": "Interview",
+      "title": "Zongzhi Chen on hot rows at Alibaba",
+      "path": "/blog/zongzhi-chen-interview/#singles-day-the-annual-stress-test"
+    },
+    {
+      "type": "Event recordings",
+      "title": "DuckDB × MySQL Day",
+      "path": "/events/duckdb-mysql-day/#register"
+    },
+    {
+      "type": "Event recap",
+      "title": "Five projects at the MySQL Ecosystem Spotlight",
+      "path": "/blog/mysql-ecosystem-spotlight-recap/"
+    },
+    {
+      "type": "Digest",
+      "title": "DuckDB alongside InnoDB",
+      "path": "/blog/oursql-digest-october-2026/#duckdb"
+    }
+  ],
+  "software/moco": [
+    {
+      "type": "Case study",
+      "title": "Moving a terabyte of MySQL to Kubernetes",
+      "path": "/blog/four-attempts-one-reset-master/"
+    }
+  ],
+  "services/ivinco": [
+    {
+      "type": "Case study",
+      "title": "Moving a terabyte of MySQL to Kubernetes",
+      "path": "/blog/four-attempts-one-reset-master/"
+    }
+  ],
+  "software/percona-xtradb-cluster": [
+    {
+      "type": "Case study",
+      "title": "Moving a terabyte of MySQL to Kubernetes",
+      "path": "/blog/four-attempts-one-reset-master/"
+    },
+    {
+      "type": "Digest",
+      "title": "Galera support and migration paths",
+      "path": "/blog/oursql-digest-october-2026/#galera-and-upgrades"
+    }
+  ],
+  "software/percona-xtradb-cluster-operator": [
+    {
+      "type": "Case study",
+      "title": "Moving a terabyte of MySQL to Kubernetes",
+      "path": "/blog/four-attempts-one-reset-master/"
+    }
+  ],
+  "software/grafana": [
+    {
+      "type": "Case study",
+      "title": "Moving a terabyte of MySQL to Kubernetes",
+      "path": "/blog/four-attempts-one-reset-master/"
+    }
+  ],
+  "software/myflames": [
+    {
+      "type": "Interview",
+      "title": "Vinicius Grippa on what EXPLAIN misses",
+      "path": "/blog/vinicius-grippa-interview/#myflames-what-explain-doesnt-show"
+    }
+  ],
+  "software/percona-toolkit": [
+    {
+      "type": "Interview",
+      "title": "Vinicius Grippa on what EXPLAIN misses",
+      "path": "/blog/vinicius-grippa-interview/#myflames-what-explain-doesnt-show"
+    }
+  ],
+  "software/mysqltuner": [
+    {
+      "type": "Interview",
+      "title": "Vinicius Grippa on what EXPLAIN misses",
+      "path": "/blog/vinicius-grippa-interview/#myflames-what-explain-doesnt-show"
+    },
+    {
+      "type": "Digest",
+      "title": "October releases and project updates",
+      "path": "/blog/oursql-digest-october-2026/#releases"
+    }
+  ],
+  "software/mysql-workbench": [
+    {
+      "type": "Interview",
+      "title": "Vinicius Grippa on what EXPLAIN misses",
+      "path": "/blog/vinicius-grippa-interview/#myflames-what-explain-doesnt-show"
+    }
+  ],
+  "software/dbeaver": [
+    {
+      "type": "Interview",
+      "title": "David Stokes on DBeaver in production",
+      "path": "/blog/david-stokes-interview/#dbeaver"
+    }
+  ],
+  "software/apache-doris": [
+    {
+      "type": "Interview",
+      "title": "David Stokes on the many MySQLs",
+      "path": "/blog/david-stokes-interview/#many-mysqls"
+    },
+    {
+      "type": "Interview",
+      "title": "Peter Zaitsev on MySQL compatibility",
+      "path": "/blog/peter-zaitsev-interview/#what-mysql-is"
+    }
+  ],
+  "software/tidb": [
+    {
+      "type": "Interview",
+      "title": "David Stokes on the many MySQLs",
+      "path": "/blog/david-stokes-interview/#many-mysqls"
+    },
+    {
+      "type": "Interview",
+      "title": "Peter Zaitsev on MySQL compatibility",
+      "path": "/blog/peter-zaitsev-interview/#what-mysql-is"
+    },
+    {
+      "type": "Digest",
+      "title": "Cloud database upgrades and operations",
+      "path": "/blog/oursql-digest-november-2026/#upgrades-and-operations"
+    }
+  ],
+  "saas/mysql-heatwave": [
+    {
+      "type": "Interview",
+      "title": "David Stokes on HeatWave and trust",
+      "path": "/blog/david-stokes-interview/#heatwave-and-trust"
+    },
+    {
+      "type": "Digest",
+      "title": "What changed in MySQL 26.10",
+      "path": "/blog/oursql-digest-october-2026/#mysql-26-10"
+    }
+  ],
+  "software/polardb-x": [
+    {
+      "type": "Interview",
+      "title": "Zongzhi Chen on compute and storage in PolarDB",
+      "path": "/blog/zongzhi-chen-interview/#polardb-separating-compute-from-storage"
+    }
+  ],
+  "saas/polardb-for-mysql": [
+    {
+      "type": "Interview",
+      "title": "Zongzhi Chen on compute and storage in PolarDB",
+      "path": "/blog/zongzhi-chen-interview/#polardb-separating-compute-from-storage"
+    }
+  ],
+  "saas/amazon-aurora-mysql": [
+    {
+      "type": "Interview",
+      "title": "Zongzhi Chen on compute and storage in PolarDB",
+      "path": "/blog/zongzhi-chen-interview/#polardb-separating-compute-from-storage"
+    },
+    {
+      "type": "Digest",
+      "title": "AI agents as MySQL clients",
+      "path": "/blog/oursql-digest-october-2026/#ai-agents"
+    }
+  ],
+  "software/percona-xtrabackup": [
+    {
+      "type": "Interview",
+      "title": "Peter Zaitsev on the future of MySQL",
+      "path": "/blog/peter-zaitsev-interview/"
+    }
+  ],
+  "software/clickhouse": [
+    {
+      "type": "Interview",
+      "title": "Peter Zaitsev on MySQL compatibility",
+      "path": "/blog/peter-zaitsev-interview/#what-mysql-is"
+    }
+  ],
+  "software/oceanbase": [
+    {
+      "type": "Interview",
+      "title": "Peter Zaitsev on MySQL compatibility",
+      "path": "/blog/peter-zaitsev-interview/#what-mysql-is"
+    },
+    {
+      "type": "Digest",
+      "title": "Analytics and search in the MySQL ecosystem",
+      "path": "/blog/oursql-digest-november-2026/#analytics-and-search"
+    }
+  ],
+  "software/myvector": [
+    {
+      "type": "Interview",
+      "title": "Vinicius Grippa on MySQL tooling",
+      "path": "/blog/vinicius-grippa-interview/#what-mysql-has-and-what-it-lacks"
+    },
+    {
+      "type": "Event recap",
+      "title": "Five projects at the MySQL Ecosystem Spotlight",
+      "path": "/blog/mysql-ecosystem-spotlight-recap/"
+    },
+    {
+      "type": "Digest",
+      "title": "Comparing vector search benchmarks",
+      "path": "/blog/oursql-digest-october-2026/#vector-search"
+    }
+  ],
+  "software/mariadb-maxscale": [
+    {
+      "type": "Interview",
+      "title": "Vinicius Grippa on MySQL tooling",
+      "path": "/blog/vinicius-grippa-interview/#what-mysql-has-and-what-it-lacks"
+    }
+  ],
+  "saas/mysql-advisor": [
+    {
+      "type": "Event recap",
+      "title": "Five projects at the MySQL Ecosystem Spotlight",
+      "path": "/blog/mysql-ecosystem-spotlight-recap/"
+    }
+  ],
+  "saas/planetscale": [
+    {
+      "type": "Digest",
+      "title": "Emergency backups for Vitess on PlanetScale",
+      "path": "/blog/oursql-digest-november-2026/#upgrades-and-operations"
+    },
+    {
+      "type": "Digest",
+      "title": "PlanetScale’s Insights Agent",
+      "path": "/blog/oursql-digest-november-2026/#ai-tools"
+    }
+  ],
+  "saas/aws-rds-mysql": [
+    {
+      "type": "Digest",
+      "title": "Cloud database upgrades and operations",
+      "path": "/blog/oursql-digest-november-2026/#upgrades-and-operations"
+    }
+  ],
+  "saas/google-cloud-sql-mysql": [
+    {
+      "type": "Digest",
+      "title": "Cloud database upgrades and operations",
+      "path": "/blog/oursql-digest-november-2026/#upgrades-and-operations"
+    }
+  ],
+  "saas/tidb-cloud": [
+    {
+      "type": "Digest",
+      "title": "Cloud database upgrades and operations",
+      "path": "/blog/oursql-digest-november-2026/#upgrades-and-operations"
+    }
+  ],
+  "software/mysql-shell": [
+    {
+      "type": "Digest",
+      "title": "Security updates for MySQL tools and servers",
+      "path": "/blog/oursql-digest-november-2026/#security-updates"
+    }
+  ],
+  "software/trino": [
+    {
+      "type": "Digest",
+      "title": "Analytics and search in the MySQL ecosystem",
+      "path": "/blog/oursql-digest-november-2026/#analytics-and-search"
+    }
+  ],
+  "software/percona-database-service": [
+    {
+      "type": "Digest",
+      "title": "AI tools for database operations",
+      "path": "/blog/oursql-digest-november-2026/#ai-tools"
+    }
+  ],
+  "software/openeverest": [
+    {
+      "type": "Digest",
+      "title": "AI tools for database operations",
+      "path": "/blog/oursql-digest-november-2026/#ai-tools"
+    }
+  ],
+  "software/percona-monitoring-and-management": [
+    {
+      "type": "Digest",
+      "title": "AI tools for database operations",
+      "path": "/blog/oursql-digest-november-2026/#ai-tools"
+    },
+    {
+      "type": "Digest",
+      "title": "October releases and project updates",
+      "path": "/blog/oursql-digest-october-2026/#releases"
+    }
+  ],
+  "software/dolt": [
+    {
+      "type": "Digest",
+      "title": "November releases and project updates",
+      "path": "/blog/oursql-digest-november-2026/#releases"
+    }
+  ],
+  "software/seekdb": [
+    {
+      "type": "Digest",
+      "title": "November releases and project updates",
+      "path": "/blog/oursql-digest-november-2026/#releases"
+    }
+  ],
+  "software/mysql-router": [
+    {
+      "type": "Digest",
+      "title": "What changed in MySQL 26.10",
+      "path": "/blog/oursql-digest-october-2026/#mysql-26-10"
+    }
+  ],
+  "software/tidesdb": [
+    {
+      "type": "Digest",
+      "title": "DuckDB alongside InnoDB",
+      "path": "/blog/oursql-digest-october-2026/#duckdb"
+    },
+    {
+      "type": "Digest",
+      "title": "October releases and project updates",
+      "path": "/blog/oursql-digest-october-2026/#releases"
+    }
+  ],
+  "software/vsql-mcp": [
+    {
+      "type": "Digest",
+      "title": "AI agents as MySQL clients",
+      "path": "/blog/oursql-digest-october-2026/#ai-agents"
+    }
+  ],
+  "software/mysql-mcp-server": [
+    {
+      "type": "Digest",
+      "title": "AI agents as MySQL clients",
+      "path": "/blog/oursql-digest-october-2026/#ai-agents"
+    },
+    {
+      "type": "Digest",
+      "title": "October releases and project updates",
+      "path": "/blog/oursql-digest-october-2026/#releases"
+    }
+  ],
+  "software/galera-cluster": [
+    {
+      "type": "Digest",
+      "title": "Galera support and migration paths",
+      "path": "/blog/oursql-digest-october-2026/#galera-and-upgrades"
+    }
+  ],
+  "services/continuent": [
+    {
+      "type": "Digest",
+      "title": "Galera support and migration paths",
+      "path": "/blog/oursql-digest-october-2026/#galera-and-upgrades"
+    }
+  ],
+  "software/tungsten-cluster": [
+    {
+      "type": "Digest",
+      "title": "Galera support and migration paths",
+      "path": "/blog/oursql-digest-october-2026/#galera-and-upgrades"
+    }
+  ],
+  "software/mariadb-connector-j": [
+    {
+      "type": "Digest",
+      "title": "October releases and project updates",
+      "path": "/blog/oursql-digest-october-2026/#releases"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[
+  {"company":"Percona","tier":"Founding Member","profiles":["services/percona","software/percona-server-for-mysql"]},
+  {"company":"VillageSQL","tier":"Gold Member","profiles":["software/villagesql"]},
+  {"company":"PlanetScale","tier":"Gold Member","profiles":["saas/planetscale"]}
+]

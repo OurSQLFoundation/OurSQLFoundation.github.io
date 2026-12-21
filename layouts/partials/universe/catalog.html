@@ -1,0 +1,52 @@
+{{- /* Return only fields used by the explorer. Reuse the catalog thumbnail pipeline. */ -}}
+{{- $pages := slice -}}
+{{- range $type := slice "software" "saas" "services" -}}
+  {{- with site.GetPage (printf "/resources/%s" $type) -}}
+    {{- range $p := .RegularPages.ByTitle -}}
+      {{- if or $p.Draft $p.Params.universe_exclude }}{{ continue }}{{ end -}}
+      {{- $slug := path.Base (strings.TrimSuffix "/" $p.RelPermalink) -}}
+      {{- $id := printf "%s/%s" $type $slug -}}
+      {{- $facets := dict -}}
+      {{- range $field := slice "compatibility" "pricing" "deployment" "countries" "cloud-providers" "delivery" "compliance" "foundation-status" -}}
+        {{- with index $p.Params $field -}}
+          {{- $values := . -}}
+          {{- if not (reflect.IsSlice $values) }}{{ $values = slice $values }}{{ end -}}
+          {{- $facets = merge $facets (dict $field $values) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $logo := "" -}}
+      {{- with $p.Params.images -}}
+        {{- $file := index . 0 -}}
+        {{- $res := or ($p.Resources.Get $file) (resources.Get (strings.TrimPrefix "/" $file)) -}}
+        {{- with $res -}}
+          {{- if eq .MediaType.SubType "svg" -}}
+            {{- $logo = .RelPermalink -}}
+          {{- else -}}
+            {{- $logo = (.Fit "320x480 jpg").RelPermalink -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if and (not $logo) (in (slice "software/vitess" "saas/planetscale") $id) -}}
+        {{- $logo = printf "%s.svg" $slug -}}
+      {{- end -}}
+      {{- $cats := $p.Params.subcategories | default (slice "Other") -}}
+      {{- if not (reflect.IsSlice $cats) }}{{ $cats = slice $cats }}{{ end -}}
+      {{- $pages = $pages | append (dict "id" $id "type" $type "name" $p.Title "desc" $p.Description "cat" $cats "facets" $facets "link" ($p.Params.link | default "") "github" ($p.Params.github | default "") "logo" $logo "profile" $p.RelPermalink) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $extras := slice -}}
+{{- range $p := site.RegularPages -}}
+  {{- if $p.Draft }}{{ continue }}{{ end -}}
+  {{- with $p.Params.universe_projects -}}
+    {{- $ids := . -}}
+    {{- if not (reflect.IsSlice $ids) }}{{ $ids = slice $ids }}{{ end -}}
+    {{- $kind := $p.Params.universe_format | default "Article" -}}
+    {{- $target := $p.RelPermalink -}}
+    {{- if and (strings.HasPrefix $p.RelPermalink "/community/webinars/") $p.Params.video_id -}}
+      {{- $kind = "Webinar" -}}{{- $target = printf "%s#recording" $target -}}
+    {{- end -}}
+    {{- $extras = $extras | append (dict "ids" $ids "item" (dict "type" $kind "title" ($p.Params.universe_title | default $p.Title) "path" $target)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "items" $pages "members" site.Data.universe.members "publications" site.Data.universe.publications "additional" $extras) -}}
