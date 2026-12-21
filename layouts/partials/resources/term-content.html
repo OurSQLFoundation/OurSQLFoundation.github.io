@@ -24,7 +24,7 @@
 
   {{ if .Pages }}
   <div class="resources-list-grid">
-    {{ range .Pages.ByTitle }}
+    {{ range partial "resources/member-sort.html" .Pages.ByTitle }}
     {{ $format := .Params.format }}
     {{ $pageTitle := .Title }}
     {{ $isPerson := in .Params.subcategories "People" }}
@@ -56,6 +56,7 @@
       </a>
       {{ end }}
       <div class="resource-card-body">
+        {{ with partial "resources/member-badge.html" . }}<span class="resource-card-member-badge resource-card-member-badge--{{ . | urlize }}">{{ . }}</span>{{ end }}
         <h2 class="resource-card-title">{{ .Title }}</h2>
         {{ with .Description }}<p class="resource-card-desc">{{ . }}</p>{{ end }}
         {{ if or .Params.authors .Params.author .Params.year .Params.source .Params.city .Params.countries .Date }}

@@ -12,6 +12,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: gold
 ---
 
 The PlanetScale Terraform provider manages PlanetScale resources with Terraform, so databases and their settings can be defined as code and reviewed like any other change.

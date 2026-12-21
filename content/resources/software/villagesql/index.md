@@ -16,6 +16,7 @@ pricing:
 title: VillageSQL Server
 images:
   - logo.png
+member: gold
 ---
 
 VillageSQL Server is an open-source tracking fork that is a drop-in replacement for MySQL. It introduces an extension framework (similar to PostgreSQL's extension framework), to enable permissionless innovation. Instead of waiting for a feature to be implemented in a few years in a future version of MySQL, new functionality can be dynamically added to a version of MySQL you run today.

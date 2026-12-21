@@ -13,6 +13,7 @@ pricing:
 - Free
 languages:
 - English
+member: gold
 ---
 
 Taught by Ben Dicken, this series runs just under two hours across nine lessons.

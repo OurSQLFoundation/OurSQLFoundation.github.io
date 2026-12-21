@@ -13,6 +13,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: founding
 ---
 
 proxysql_exporter connects to the ProxySQL admin interface and exposes its statistics as Prometheus metrics; it's used by Percona Monitoring and Management. Apache-2.0 licensed.

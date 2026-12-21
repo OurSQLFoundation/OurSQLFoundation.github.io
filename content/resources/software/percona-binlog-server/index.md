@@ -14,6 +14,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: founding
 ---
 
 Percona Binary Log Server (`binlog_server`) connects to a remote Oracle MySQL or Percona Server instance as a replication client and streams binary log events to a local directory or to S3-compatible object storage such as MinIO, reconnecting automatically and resuming from where it left off. Its `pull` mode also runs a MySQL-compatible listener, so `mysqlbinlog --read-from-remote-server` and position-based replicas can read events back from it — useful as a durable binlog archive or as an intermediary between a primary and its replicas.

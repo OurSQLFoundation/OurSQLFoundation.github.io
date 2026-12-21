@@ -14,6 +14,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: founding
 ---
 
 Percona Distribution for MySQL packages the components needed to run MySQL in production and tests them together: Percona Server for MySQL (with Group Replication or asynchronous replication) or Percona XtraDB Cluster, plus Percona XtraBackup, Percona Toolkit, Orchestrator, HAProxy or ProxySQL, and MySQL Router depending on the setup.

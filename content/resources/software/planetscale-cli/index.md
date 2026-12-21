@@ -12,6 +12,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: gold
 ---
 
 `pscale` manages [PlanetScale](/resources/saas/planetscale/) databases from the command line, with commands for branches, deploy requests, and other PlanetScale concepts. Some commands require a MySQL 8 client on the path.

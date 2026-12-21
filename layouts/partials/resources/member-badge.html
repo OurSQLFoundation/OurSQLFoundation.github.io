@@ -1,0 +1,13 @@
+{{/*
+  Member tier label for a resource page, from its `member` front matter:
+    member: founding  → "Founding Member"
+    member: gold      → "Gold Member"
+    member: true      → "OurSQL Member"
+  Returns "" for everything else.
+*/}}
+{{ $m := lower (printf "%v" (.Params.member | default "")) }}
+{{ $label := "" }}
+{{ if eq $m "founding" }}{{ $label = "Founding Member" }}
+{{ else if eq $m "gold" }}{{ $label = "Gold Member" }}
+{{ else if eq $m "true" }}{{ $label = "OurSQL Member" }}{{ end }}
+{{ return $label }}

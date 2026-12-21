@@ -10,4 +10,5 @@ compatibility:
 - MySQL
 - Vitess
 title: PlanetScale
+member: gold
 ---

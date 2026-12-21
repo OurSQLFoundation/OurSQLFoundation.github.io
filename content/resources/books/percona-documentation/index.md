@@ -13,6 +13,7 @@ audiences:
   - Developer
 pricing:
   - Free
+member: founding
 ---
 
 The Percona Documentation hub links to the docs for each Percona product line: MySQL, PostgreSQL, MongoDB, Valkey, the Percona Operators for Kubernetes, Percona Monitoring and Management (PMM), and utilities such as Percona Toolkit. Docs for older releases are kept in a separate legacy documentation section.

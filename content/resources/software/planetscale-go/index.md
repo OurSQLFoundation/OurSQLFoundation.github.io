@@ -13,6 +13,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: gold
 ---
 
 planetscale-go is a Go package for accessing the PlanetScale API. The repository is a read-only mirror: the client is developed in the `pscale` CLI repository and synced here, and the module remains fully supported through tagged releases.

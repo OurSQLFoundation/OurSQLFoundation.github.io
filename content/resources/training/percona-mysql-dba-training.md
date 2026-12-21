@@ -19,4 +19,5 @@ pricing:
 languages:
 - English
 title: Percona MySQL DBA Training
+member: founding
 ---

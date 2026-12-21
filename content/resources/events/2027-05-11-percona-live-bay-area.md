@@ -16,6 +16,7 @@ event-formats:
   - In-Person
 organizers:
   - Member & Partner
+member: founding
 ---
 
 Percona Live brings together users and developers of open source databases for talks, tutorials and networking. The 2027 Bay Area edition is listed for 11–13 May 2027 at the Computer History Museum in Mountain View, California.

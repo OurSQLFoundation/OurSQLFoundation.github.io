@@ -375,10 +375,18 @@
   .resource-detail-desc { color: #64748b; }
 
   .resource-detail-member-badge,
+  .resource-card-member-badge,
   .resource-detail-panel-yes {
     color: #0272a5;
     background: rgba(0, 200, 255, 0.08);
     border-color: rgba(0, 200, 255, 0.3);
+  }
+
+  .resource-detail-member-badge--gold-member,
+  .resource-card-member-badge--gold-member {
+    color: #8a6100;
+    background: rgba(242, 193, 78, 0.14);
+    border-color: rgba(201, 149, 20, 0.4);
   }
 
   .resource-detail-btn {

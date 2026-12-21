@@ -10,6 +10,7 @@ deployment:
   - Kubernetes
 pricing:
   - Open Source
+member: gold
 ---
 
 vitess-operator introduces a VitessCluster custom resource definition that lets Kubernetes manage the full lifecycle of a Vitess deployment — provisioning keyspaces, shards, and tablets, running scheduled vtbackup jobs, and tracking metrics — instead of configuring Vitess components by hand. The project documents quickstarts for both AWS and GCP, alongside a general Kubernetes setup guide and a VitessCluster API reference.

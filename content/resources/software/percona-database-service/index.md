@@ -14,6 +14,7 @@ pricing:
   - Open Source
 images:
   - logo.png
+member: founding
 ---
 
 Percona Database Service lets platform engineers create, connect, scale, back up, restore, monitor, and delete databases from one UI, and open Percona support cases from the same place, while the data stays in their own clusters and backup buckets. It provisions MySQL as Percona XtraDB Cluster and PostgreSQL through the Percona Operator for PostgreSQL, and it builds on [OpenEverest](/resources/software/openeverest/).

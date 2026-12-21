@@ -10,6 +10,7 @@ compatibility:
   - Percona Server
 pricing:
   - Open Source
+member: founding
 ---
 
 PerconaFT is a shared library with a Berkeley DB-like interface. It is the storage layer behind TokuDB for Percona Server and MySQL and was used in TokuMX for MongoDB. TokuDB has since been deprecated in Percona Server.

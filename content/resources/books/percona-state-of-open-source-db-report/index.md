@@ -15,6 +15,7 @@ audiences:
   - Architect
 pricing:
   - Free
+member: founding
 ---
 
 Percona's 2026 *State of Open Source Database Management Report*, titled "The Way Is Open: Control, Choice, and the Future of Database Infrastructure", was published in September 2026.
