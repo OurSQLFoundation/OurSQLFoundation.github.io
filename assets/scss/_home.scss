@@ -383,3 +383,78 @@ $c-purple: #a78bfa;
   font-weight: 600;
   color: $accent;
 }
+
+// ── Sponsors strip (under the hero) ────────────────────────────────────────
+.home-sponsors {
+  padding: 3rem 2rem 3.25rem;
+  text-align: center;
+
+  &-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 2rem;
+  }
+
+  &-tiers {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  &-tier {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  &-tier + &-tier {
+    border-top: 1px solid $dark-border;
+    padding-top: 2.25rem;
+    width: 560px;
+    max-width: 100%;
+  }
+
+  &-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $accent;
+  }
+
+  &-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    min-height: 72px;
+  }
+}
+
+.home-sponsor {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: 10px;
+  opacity: 0.9;
+  transition: opacity 0.2s, transform 0.2s;
+
+  &:hover, &:focus-visible { opacity: 1; transform: translateY(-2px); }
+
+  img { display: block; height: auto; }
+  &--founding img { width: 260px; }
+  &--planetscale img { width: 190px; }
+  &--villagesql img { width: 230px; margin: -1.5rem 0; }
+}
+
+.sponsor-logo--on-light { display: none !important; }
+[data-theme="light"] {
+  .sponsor-logo--on-dark { display: none !important; }
+  .sponsor-logo--on-light { display: block !important; }
+  .home-sponsors-tier + .home-sponsors-tier { border-top-color: #dde3ed; }
+  .home-sponsors-label { color: #0272a5; }
+}
+
