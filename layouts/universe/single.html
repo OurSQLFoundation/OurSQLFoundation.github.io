@@ -2,8 +2,36 @@
 {{- $data := resources.FromString "universe/catalog.js" (printf "const universeData = %s;" ($payload | jsonify)) | fingerprint -}}
 {{- $js := resources.Get "universe/explorer.js" | fingerprint -}}
 {{- $css := resources.Get "universe/explorer.css" | fingerprint -}}
+{{- $cover := (resources.Get "universe/social-cover.png").Resize "1200x jpg q90" -}}
+{{- $coverURL := ($cover | fingerprint).Permalink -}}
+{{- $coverAlt := "OurSQL Universe — Explore the MySQL ecosystem. A dolphin constellation over a blue planet." -}}
 <!doctype html>
-<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="description" content="{{ .Description }}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090d1c"><title>OurSQL Universe · MySQL ecosystem explorer</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="{{ $css.RelPermalink }}"></head>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="{{ .Description }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d1c">
+<title>OurSQL Universe · MySQL ecosystem explorer</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ .Description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $coverURL }}">
+<meta property="og:image:type" content="{{ $cover.MediaType.Type }}">
+<meta property="og:image:width" content="{{ $cover.Width }}">
+<meta property="og:image:height" content="{{ $cover.Height }}">
+<meta property="og:image:alt" content="{{ $coverAlt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ .Title }}">
+<meta name="twitter:description" content="{{ .Description }}">
+<meta name="twitter:image" content="{{ $coverURL }}">
+<meta name="twitter:image:alt" content="{{ $coverAlt }}">
+{{ with .Site.Params.social.twitter }}<meta name="twitter:site" content="@{{ . }}">{{ end }}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+</head>
 <body><header><button id="brand" title="Reset explorer"><svg width="35" height="35" viewBox="0 0 36 36" fill="none"><defs><linearGradient id="lg" x2="1" y2="1"><stop stop-color="#55e4fa"/><stop offset="1" stop-color="#9783ff"/></linearGradient></defs><g transform="rotate(-33 18 18)" stroke="url(#lg)" stroke-width="2.1"><circle cx="18" cy="18" r="11.5"/><ellipse cx="18" cy="18" rx="17.5" ry="5.3"/><circle cx="8" cy="22.4" r="2" fill="#6feaff"/></g></svg><strong>OurSQL <em>Universe</em></strong></button>
 <nav id="tabs" aria-label="Main">
   <a id="home" href="{{ site.Home.Permalink }}" rel="home" aria-label="OurSQL Foundation home" title="OurSQL Foundation home">
