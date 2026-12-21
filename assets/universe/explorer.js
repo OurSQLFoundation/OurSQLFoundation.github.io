@@ -32,6 +32,10 @@ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll
 function icon(k,s=18){return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+icons[k]+'"/></svg>'}
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const detail=$('#detail'),lists=$('#lists'),q=$('#query'),res=$('#results'),opts=$('#options'),canvas=$('#sky'),mobile=()=>innerWidth<=970,idx=new Map(projects.map(p=>[p.id,p]));
+const narrowSearch=matchMedia('(max-width: 460px)');
+function updatePlaceholder(){q.placeholder=narrowSearch.matches?'Search':'Search projects'}
+narrowSearch.addEventListener('change',updatePlaceholder);
+updatePlaceholder();
 const types={all:'All',software:'Software',saas:'SaaS',services:'Services'},views=['Universe','Landscape','Directory'];
 // Membership belongs to a company. Map only its representative profiles, never keyword matches.
 const colors={
@@ -292,6 +296,8 @@ function draw(){
  if(s<5){let y=v+(g.ry+12)*s+9,txt=g.label.toUpperCase();let fs=clamp(12.4*Math.sqrt(s),10,14);
  if(!mode&&g.i===5)y=v-g.ry*s-16;if(!mode&&v+g.ry*s<12)continue; if(mode&&g.i===16)y=v+g.ry*s+14;
  ctx.letterSpacing='1.5px';ctx.font='610 '+fs+'px Inter';let w=ctx.measureText(txt).width+14;
+ // Place a label above its cluster if the mobile zoom controls cover it.
+ if(innerWidth<=760&&u-w/2<210&&y>H-130&&y<H-63)y=v-g.ry*s-16;
  if(u>w/2&&u<W-w/2&&y>12&&y<H-14&&!(y<78&&(u<245||u>W-173))&&!(y>H-76&&u<W-43)&&room(u,y,w,20)){
  if(hot===g)pill(u,y,w+12,27,'#122747ed',g.c);
  label(txt,u,y,fs,hot===g?'#fff':g.c,620);hits.push({x:u,y,w:w/2+7,h:14,obj:g});
