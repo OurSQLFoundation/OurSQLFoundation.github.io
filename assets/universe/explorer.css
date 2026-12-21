@@ -45,3 +45,11 @@ h3{font-size:15px;letter-spacing:-.3px;margin:0 0 7px}.related{border-top:1px so
 #detail>h1+.membership{margin:-1px 0 14px}
 .row .membership,#hint .membership{font-size:12px;padding:2px 8px;gap:5px;margin:5px 0 2px}
 .row .membership svg,.row:hover .membership svg{width:11px;height:11px;color:inherit}
+
+#home{display:inline-flex;align-items:center;gap:7px;height:100%;color:#a7b0c7;font-size:14px;font-weight:550;white-space:nowrap}
+#home:hover,#home:focus-visible{color:var(--a)}
+#home span:last-child{display:none}
+@media(max-width:1300px){#home span:first-of-type{display:none}#home span:last-child{display:inline}}
+@media(max-width:1240px) and (min-width:1151px){header{gap:20px}nav{gap:16px}}
+@media(max-width:460px){nav button svg{display:none}nav{gap:6px}}
+@media(max-width:360px){nav button,#home{font-size:12px}#home{gap:3px}}

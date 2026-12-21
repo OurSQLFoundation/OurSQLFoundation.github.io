@@ -156,7 +156,7 @@ function renderList(){
  $('#resetList').onclick=resetFilters;$('#sort').onchange=e=>{sort=e.target.value.slice(0,-1);descending=e.target.value.endsWith('1');renderList()};if($('#more'))$('#more').onclick=()=>{limit+=100;renderList()}
 }
 $$('[data-icon]').forEach(b=>b.innerHTML=icon(b.dataset.icon));
-$('#tabs').innerHTML=views.map((v,i)=>'<button data-v="'+i+'">'+icon(v,17)+v+'</button>').join('');
+$('#tabs').insertAdjacentHTML('afterbegin',views.map((v,i)=>'<button data-v="'+i+'">'+icon(v,17)+v+'</button>').join(''));
 $('#types').innerHTML=Object.entries(types).map(([t,n])=>'<button data-t="'+t+'">'+(t==='all'?'':'<i class="dot '+t+'"></i>')+n+'</button>').join('');
 $$('[data-v]').forEach(b=>b.onclick=()=>setView(+b.dataset.v));
 $$('[data-t]').forEach(b=>b.onclick=()=>filterType(b.dataset.t));

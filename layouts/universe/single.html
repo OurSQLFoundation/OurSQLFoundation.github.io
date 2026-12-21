@@ -5,7 +5,12 @@
 <!doctype html>
 <html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="description" content="{{ .Description }}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090d1c"><title>OurSQL Universe · MySQL ecosystem explorer</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="{{ $css.RelPermalink }}"></head>
 <body><header><button id="brand" title="Reset explorer"><svg width="35" height="35" viewBox="0 0 36 36" fill="none"><defs><linearGradient id="lg" x2="1" y2="1"><stop stop-color="#55e4fa"/><stop offset="1" stop-color="#9783ff"/></linearGradient></defs><g transform="rotate(-33 18 18)" stroke="url(#lg)" stroke-width="2.1"><circle cx="18" cy="18" r="11.5"/><ellipse cx="18" cy="18" rx="17.5" ry="5.3"/><circle cx="8" cy="22.4" r="2" fill="#6feaff"/></g></svg><strong>OurSQL <em>Universe</em></strong></button>
-<nav id="tabs"></nav>
+<nav id="tabs" aria-label="Main">
+  <a id="home" href="{{ site.Home.Permalink }}" rel="home" aria-label="OurSQL Foundation home" title="OurSQL Foundation home">
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3z"/></svg>
+    <span>OurSQL Foundation</span><span>Home</span>
+  </a>
+</nav>
 <div id="tools"><label id="find"><span data-icon="search"></span><input id="query" type="search" placeholder="Search projects" autocomplete="off" aria-label="Search projects"><kbd>/</kbd></label><button id="filter" class="box" title="Filters"><span data-icon="filter"></span><span>Filters</span><b id="num"></b></button></div></header>
 <main><section id="space"><canvas id="sky" tabindex="0" aria-label="Interactive MySQL universe. Pan with arrow keys, zoom with plus and minus. Use search or Directory for keyboard navigation."></canvas>
 <div id="mode" class="panel"><button data-mode="0">Technology</button><button data-mode="1">Function</button></div>
