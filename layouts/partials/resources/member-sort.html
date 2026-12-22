@@ -14,5 +14,10 @@
   {{ else if eq $m "gold" }}{{ $gold = $gold | append . }}
   {{ else }}{{ $rest = $rest | append . }}{{ end }}
 {{ end }}
-{{ $out := $founding | append $gold | append $rest }}
+{{/* Append one page at a time: on Hugo 0.154 (used by the deploy workflow),
+     appending a whole slice to an empty one nests it instead of merging. */}}
+{{ $out := slice }}
+{{ range $founding }}{{ $out = $out | append . }}{{ end }}
+{{ range $gold }}{{ $out = $out | append . }}{{ end }}
+{{ range $rest }}{{ $out = $out | append . }}{{ end }}
 {{ return $out }}
