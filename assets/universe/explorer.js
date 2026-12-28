@@ -108,14 +108,49 @@ function showDetail(){
  (/^https?:/.test(link)?'<a target="_blank" rel="noopener" href="'+esc(link)+'">'+(link.includes('github.com/')?icon('git')+'GitHub':icon('web')+'Website')+'</a>':'')+(git?'<a target="_blank" rel="noopener" href="https://github.com/'+git+'">'+icon('git')+'GitHub</a>':'')+'</div>'+fromFoundation(p)+'<div class="related"><h3>'+category+'</h3>'+mates.slice(0,4).map(([m,t])=>row(m,t)).join('')+'</div><a class="primary" target="_blank" rel="noopener" href="'+esc(p.profile)+'">View OurSQL profile</a>'+(view?'<button class="box" id="locate">Show on map</button>':'');
  detail.scrollTop=0;$('#detail .close').onclick=()=>select(null);if($('.prev'))$('.prev').onclick=()=>select(trail.pop(),true,true);if(view)$('#locate').onclick=()=>{setView(0);focusOn(p)};
 }
-function select(p,fly=false,back=false){
+// Starter: use a finite set of event names. No custom properties or search text.
+const projectGoals=new Map([
+ ['services/percona','Percona'],
+ ['software/percona-server-for-mysql','Percona Server for MySQL'],
+ ['software/villagesql','VillageSQL'],
+ ['saas/planetscale','PlanetScale'],
+ ['software/mysql-server','MySQL Server'],
+ ['software/mariadb-server','MariaDB Server'],
+ ['software/tidb','TiDB'],
+ ['software/vitess','Vitess'],
+ ['software/oceanbase','OceanBase'],
+ ['software/proxysql','ProxySQL'],
+ ['software/mysql-shell','MySQL Shell'],
+ ['software/galera-cluster','Galera Cluster'],
+ ['software/percona-xtradb-cluster','Percona XtraDB Cluster'],
+ ['software/percona-xtrabackup','Percona XtraBackup'],
+ ['software/percona-monitoring-and-management','Percona Monitoring and Management'],
+ ['software/mydumper','MyDumper'],
+ ['saas/amazon-aurora-mysql','Amazon Aurora MySQL'],
+ ['saas/aws-rds-mysql','Amazon RDS for MySQL'],
+ ['saas/google-cloud-sql-mysql','Google Cloud SQL for MySQL'],
+ ['saas/mysql-heatwave','MySQL HeatWave']
+]);
+function trackUniverse(action){
+ if(typeof window.plausible==='function')window.plausible('Universe '+action);
+}
+function filterGoal(key,value){
+ if(!value)return 'Cleared';
+ if(key==='type'&&Object.hasOwn(types,value))return types[value];
+ if(key==='membership'&&['Gold Member','Founding Member'].includes(value))return value;
+ return 'Other';
+}
+function select(p,fly=false,back=false,track=true){
+ if(track&&p&&p!==current)trackUniverse('Project '+(projectGoals.get(p.id)||'Other'));
  hidePop();if(p&&p!==current&&current&&!back)trail.push(current);if(!p)trail=[];
  current=p;if(p&&!p.on){filters={};q.value='';apply()}
  showDetail();if(view){$$('[aria-current]').forEach(x=>x.setAttribute('aria-current',projects[x.dataset.p]===p));return}
  resize();if(p&&fly)focusOn(p);else redraw()
 }
 function active(){for(let b of $$('#tabs button'))b.classList.toggle('active',+b.dataset.v===view);for(let b of $$('#mode button'))b.classList.toggle('active',+b.dataset.mode===mode);for(let b of $$('#types button'))b.classList.toggle('active',b.dataset.t===(filters.type||'all'))}
-function setView(i){view=i;$('#space').hidden=!!i;lists.hidden=!i;active();if(mobile()&&i)current=null;showDetail();if(i)renderList();else{resize();redraw()}}
+function setView(i,track=true){
+ if(track&&view!==i)trackUniverse('View '+(i===0?'Map':views[i]));
+ view=i;$('#space').hidden=!!i;lists.hidden=!i;active();if(mobile()&&i)current=null;showDetail();if(i)renderList();else{resize();redraw()}}
 function apply(){
  const words=q.value.trim().toLowerCase().split(/\s+/);
  visible=projects.filter(p=>p.on=Object.entries(filters).every(([k,v])=>fields(p,k).includes(v))&&words.every(w=>p.search.includes(w)));
@@ -127,13 +162,20 @@ function apply(){
  if($('#clear'))$('#clear').onclick=resetFilters;
  active();limit=80;if(view)renderList();else redraw()
 }
-function resetFilters(){filters={};q.value='';hidePop();apply();if(!view)home()}
-function filterType(t){if(t==='all')delete filters.type;else filters.type=t;apply();if(!view)fitAll()}
+function resetFilters(){
+ if(Object.keys(filters).length)trackUniverse('Filter Cleared');
+ filters={};q.value='';hidePop();apply();if(!view)home()}
+function changeFilter(key,value){
+ if((filters[key]||'')===value)return;
+ if(value)filters[key]=value;else delete filters[key];
+ trackUniverse('Filter '+filterGoal(key,value));
+}
+function filterType(t){changeFilter('type',t==='all'?'':t);apply();if(!view)fitAll()}
 function openOpts(){
  if(!opts.hidden)return hidePop();res.hidden=true;
  opts.innerHTML='<div class="heading"><strong>Filters</strong><button id="reset">Clear all</button></div>'+Object.entries(keys).map(([k,label])=>'<label>'+label+'<select data-key="'+k+'"><option value="">All</option>'+[...new Set(projects.flatMap(p=>fields(p,k)))].sort().map(v=>'<option value="'+esc(v)+'" '+(filters[k]===v?'selected':'')+'>'+esc(k==='type'?types[v]:v)+'</option>').join('')+'</select></label>').join('')+'<button class="primary" id="done">Show '+visible.length+' projects</button>';
  opts.hidden=false;$('#reset').onclick=resetFilters;$('#done').onclick=()=>{hidePop();if(!view)fitAll()};
- opts.onchange=e=>{let k=e.target.dataset.key;if(e.target.value)filters[k]=e.target.value;else delete filters[k];apply();$('#done').textContent='Show '+visible.length+' projects'}
+ opts.onchange=e=>{changeFilter(e.target.dataset.key,e.target.value);apply();$('#done').textContent='Show '+visible.length+' projects'}
 }
 function hidePop(){opts.hidden=res.hidden=true}
 function matches(){
@@ -160,13 +202,17 @@ $('#tabs').insertAdjacentHTML('afterbegin',views.map((v,i)=>'<button data-v="'+i
 $('#types').innerHTML=Object.entries(types).map(([t,n])=>'<button data-t="'+t+'">'+(t==='all'?'':'<i class="dot '+t+'"></i>')+n+'</button>').join('');
 $$('[data-v]').forEach(b=>b.onclick=()=>setView(+b.dataset.v));
 $$('[data-t]').forEach(b=>b.onclick=()=>filterType(b.dataset.t));
-$$('[data-mode]').forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;active();layout();home()});
+$$('[data-mode]').forEach(b=>b.onclick=()=>{
+ const next=+b.dataset.mode;
+ if(next!==mode)trackUniverse(next===1?'Mode Function':'Mode Technology');
+ mode=next;active();layout();home()
+});
 q.oninput=search;q.onfocus=()=>{if(q.value)search()};res.onclick=chooseSearch;opts.hidden=true;
 q.onkeydown=e=>{if(e.key==='Enter'&&visible.length){let p=matches()[0];q.value='';apply();q.blur();select(p,true)}if(e.key==='ArrowDown'){e.preventDefault();res.querySelector('.row')?.focus()}};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#tools,.popover'))hidePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#guide').open){if(!res.hidden||!opts.hidden||document.activeElement===q){hidePop();q.blur()}else select(null)}}else if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
 detail.onclick=lists.onclick=clickRow;$('#filter').onclick=openOpts;$('#help').onclick=()=>$('#guide').showModal();$('#guide button').onclick=()=>$('#guide').close();
-$('#brand').onclick=()=>{mode=0;layout();select(null);setView(0);resetFilters()};
+$('#brand').onclick=()=>{mode=0;layout();select(null);setView(0,false);resetFilters()};
 
 'use strict';
 const ctx=canvas.getContext('2d'),tau=Math.PI*2;
@@ -390,7 +436,7 @@ layout();apply();
 if(initial||!mobile()){current=initial||vs;showDetail()}
 resize();
 if(initial)focusOn(initial);
-window.addEventListener('hashchange',()=>{let p=namedProject();if(p){setView(0);select(p,true)}else select(null)});
+window.addEventListener('hashchange',()=>{let p=namedProject();if(p){setView(0,false);select(p,true,false,false)}else select(null)});
 new ResizeObserver(resize).observe(canvas);document.fonts.ready.then(redraw);
 
 })();
