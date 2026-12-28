@@ -31,6 +31,7 @@
 {{ with .Site.Params.social.twitter }}<meta name="twitter:site" content="@{{ . }}">{{ end }}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{ partial "plausible.html" . }}
 </head>
 <body><header><button id="brand" title="Reset explorer"><svg width="35" height="35" viewBox="0 0 36 36" fill="none"><defs><linearGradient id="lg" x2="1" y2="1"><stop stop-color="#55e4fa"/><stop offset="1" stop-color="#9783ff"/></linearGradient></defs><g transform="rotate(-33 18 18)" stroke="url(#lg)" stroke-width="2.1"><circle cx="18" cy="18" r="11.5"/><ellipse cx="18" cy="18" rx="17.5" ry="5.3"/><circle cx="8" cy="22.4" r="2" fill="#6feaff"/></g></svg><strong>OurSQL <em>Universe</em></strong></button>
 <nav id="tabs" aria-label="Main">
