@@ -433,7 +433,7 @@ $('#plus').onclick=()=>changeZoom(1.55,W/2,H/2,true);$('#minus').onclick=()=>cha
 function namedProject(){return idx.get(location.hash.replace(/^#project=/,''))}
 const initial=namedProject();
 layout();apply();
-if(initial||!mobile()){current=initial||vs;showDetail()}
+if(initial){current=initial;showDetail()}
 resize();
 if(initial)focusOn(initial);
 window.addEventListener('hashchange',()=>{let p=namedProject();if(p){setView(0,false);select(p,true,false,false)}else select(null)});

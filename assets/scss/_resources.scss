@@ -174,6 +174,95 @@
 }
 
 // Hub category card grid
+// ── Universe map banner ─────────────────────────────────────────────────────
+// Stays dark in the light theme too, to match the artwork and the map itself.
+.resources-universe-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 260px;
+  margin: 0 0 3rem;
+  overflow: hidden;
+  background: #020617;
+  border: 1px solid rgba($accent, 0.3);
+  border-radius: 16px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: rgba($accent, 0.6);
+    box-shadow: 0 8px 32px rgba($accent, 0.12);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: $break-md) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.resources-universe-banner-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 47%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%);
+  mask-image: linear-gradient(to right, transparent, #000 30%);
+
+  @media (max-width: $break-md) {
+    position: static;
+    width: 100%;
+    height: 180px;
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 35%);
+    mask-image: linear-gradient(to top, transparent, #000 35%);
+  }
+}
+
+.resources-universe-banner-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 56%;
+  padding: 2rem 2.25rem;
+
+  @media (max-width: $break-md) {
+    width: 100%;
+    padding: 0.75rem 1.5rem 1.5rem;
+  }
+}
+
+.resources-universe-banner-eyebrow {
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $accent;
+}
+
+.resources-universe-banner-title {
+  margin-bottom: 0.625rem;
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.resources-universe-banner-desc {
+  margin-bottom: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #b6c2d6;
+}
+
 .resources-hub-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
