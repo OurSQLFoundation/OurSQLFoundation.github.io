@@ -22,6 +22,20 @@
     <div id="resources-search-results" class="resources-search-results" hidden></div>
   </div>
 
+  {{/* ── Universe map banner ── */}}
+  <a href="{{ "universe/" | relURL }}" class="resources-universe-banner">
+    {{ with resources.Get "universe/banner-art.png" }}
+    {{ $art := .Process "webp q82" }}
+    <img src="{{ $art.RelPermalink }}" alt="" class="resources-universe-banner-art" width="{{ $art.Width }}" height="{{ $art.Height }}">
+    {{ end }}
+    <span class="resources-universe-banner-body">
+      <span class="resources-universe-banner-eyebrow">Interactive map</span>
+      <span class="resources-universe-banner-title">Explore the MySQL ecosystem as a universe</span>
+      <span class="resources-universe-banner-desc">Fly through the projects, see what sits next to what, and open any of them for details.</span>
+      <span class="btn btn-primary resources-universe-banner-cta">Open the map →</span>
+    </span>
+  </a>
+
   {{/* ── Category cards ── */}}
   <div class="resources-category-header">
     <span class="resources-category-eyebrow">Browse by category</span>
